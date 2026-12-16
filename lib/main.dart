@@ -7,9 +7,14 @@ import 'package:firebase_core/firebase_core.dart';
 
 import 'app/app.dart';
 import 'app/config/firebase_options.dart';
+import 'shared/data/mock_database.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Start with a clean slate (no pre-seeded mock rooms, units, or items)
+  // so all boundaries, QR units, and positions are captured from real data.
+  MockDatabase.instance.clearAllData();
 
   // Lock to portrait orientation for the initial release.
   await SystemChrome.setPreferredOrientations([
@@ -17,11 +22,16 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  // Set status bar to transparent for edge-to-edge design.
+  // Enable true edge-to-edge fullscreen layout across modern notched displays.
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarIconBrightness: Brightness.dark,
+      systemNavigationBarContrastEnforced: false,
     ),
   );
 

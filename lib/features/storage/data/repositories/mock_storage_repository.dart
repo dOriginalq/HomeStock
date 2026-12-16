@@ -100,6 +100,7 @@ class MockStorageRepository implements StorageRepository {
       updatedAt: now,
     );
     _db.storageUnits.add(unit);
+    _db.recalculateRoomCounts();
     _db.notifyStorageChanged();
     return Result.success(unit);
   }
@@ -113,6 +114,7 @@ class MockStorageRepository implements StorageRepository {
       );
     }
     _db.storageUnits[index] = storageUnit;
+    _db.recalculateRoomCounts();
     _db.notifyStorageChanged();
     return Result.success(storageUnit);
   }
@@ -149,6 +151,7 @@ class MockStorageRepository implements StorageRepository {
     _db.storageUnits.removeWhere(
       (s) => s.id == storageId && s.homeId == homeId,
     );
+    _db.recalculateRoomCounts();
     _db.notifyStorageChanged();
     return Result.success(null);
   }

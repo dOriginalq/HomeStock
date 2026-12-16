@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/authentication/data/repositories/firebase_auth_repository.dart';
@@ -13,6 +12,7 @@ import '../../features/movement/domain/repositories/movement_repository.dart';
 import '../../features/rooms/data/repositories/firestore_room_repository.dart';
 import '../../features/rooms/data/repositories/mock_room_repository.dart';
 import '../../features/rooms/domain/repositories/room_repository.dart';
+import '../../features/search/data/repositories/firestore_search_repository.dart';
 import '../../features/search/data/repositories/mock_search_repository.dart';
 import '../../features/search/domain/repositories/search_repository.dart';
 import '../../features/storage/data/repositories/firestore_storage_repository.dart';
@@ -21,8 +21,11 @@ import '../../features/storage/domain/repositories/storage_repository.dart';
 import '../../shared/data/mock_database.dart';
 
 /// Global configuration flag: Set to true when connected to live Firebase.
-/// Defaults to false (in-memory mock mode) for rapid testing and prototype execution.
+/// Defaults to false (in-memory mock mode) for offline testing and demos.
 final useFirebaseBackendProvider = StateProvider<bool>((ref) => false);
+
+/// Active household identifier supporting multi-home switching.
+final activeHomeIdProvider = StateProvider<String>((ref) => 'home-001');
 
 /// Provides the active [RoomRepository].
 final appRoomRepositoryProvider = Provider<RoomRepository>((ref) {
@@ -62,6 +65,10 @@ final appMovementRepositoryProvider = Provider<MovementRepository>((ref) {
 
 /// Provides the active [SearchRepository].
 final appSearchRepositoryProvider = Provider<SearchRepository>((ref) {
+  final useFirebase = ref.watch(useFirebaseBackendProvider);
+  if (useFirebase) {
+    return FirestoreSearchRepository();
+  }
   return MockSearchRepository(db: MockDatabase.instance);
 });
 

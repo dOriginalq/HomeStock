@@ -1,0 +1,185 @@
+{
+  "dataset_summary": {
+    "id": "home-exp-500",
+    "name": "Synthetic 500-Item Benchmark Residence",
+    "rooms_count": 10,
+    "storage_units_count": 50,
+    "items_count": 500
+  },
+  "search_scaling_python_ref": {
+    "12": {
+      "runs_us": [
+        5.833,
+        4.611,
+        6.071,
+        5.537,
+        5.606,
+        5.547,
+        5.07,
+        5.335,
+        4.695,
+        5.667
+      ],
+      "mean_us": 5.397,
+      "variance": 0.2024,
+      "sd_us": 0.45,
+      "cv": 0.0834
+    },
+    "100": {
+      "runs_us": [
+        53.745,
+        56.204,
+        59.225,
+        52.81,
+        72.791,
+        86.49,
+        52.128,
+        54.928,
+        52.472,
+        67.849
+      ],
+      "mean_us": 60.864,
+      "variance": 116.9664,
+      "sd_us": 10.815,
+      "cv": 0.1777
+    },
+    "250": {
+      "runs_us": [
+        127.463,
+        133.713,
+        123.779,
+        119.829,
+        118.965,
+        125.068,
+        194.238,
+        208.775,
+        187.533,
+        139.526
+      ],
+      "mean_us": 147.889,
+      "variance": 1084.1153,
+      "sd_us": 32.926,
+      "cv": 0.2226
+    },
+    "500": {
+      "runs_us": [
+        267.402,
+        295.751,
+        302.558,
+        261.501,
+        324.204,
+        287.96,
+        321.733,
+        315.749,
+        254.091,
+        262.131
+      ],
+      "mean_us": 289.308,
+      "variance": 641.9058,
+      "sd_us": 25.336,
+      "cv": 0.0876
+    }
+  },
+  "pip_vertex_scaling_python_ref": {
+    "4": {
+      "mean_us": 0.635,
+      "sd_us": 0.234,
+      "cv": 0.3681
+    },
+    "8": {
+      "mean_us": 1.027,
+      "sd_us": 0.241,
+      "cv": 0.2346
+    },
+    "16": {
+      "mean_us": 2.13,
+      "sd_us": 0.645,
+      "cv": 0.3031
+    },
+    "32": {
+      "mean_us": 3.206,
+      "sd_us": 0.784,
+      "cv": 0.2444
+    }
+  },
+  "es_vs_ps_container_move": [
+    {
+      "items_in_container": 5,
+      "es_record_writes": 5,
+      "ps_record_writes": 1,
+      "reduction_pct": 80.0
+    },
+    {
+      "items_in_container": 10,
+      "es_record_writes": 10,
+      "ps_record_writes": 1,
+      "reduction_pct": 90.0
+    },
+    {
+      "items_in_container": 20,
+      "es_record_writes": 20,
+      "ps_record_writes": 1,
+      "reduction_pct": 95.0
+    },
+    {
+      "items_in_container": 35,
+      "es_record_writes": 35,
+      "ps_record_writes": 1,
+      "reduction_pct": 97.1
+    },
+    {
+      "items_in_container": 50,
+      "es_record_writes": 50,
+      "ps_record_writes": 1,
+      "reduction_pct": 98.0
+    }
+  ],
+  "statistical_comparison_es_vs_ps": {
+    "metric": "Database Record Writes per Container Relocation",
+    "es_mean": 24.0,
+    "es_variance": 274.0,
+    "es_sd": 16.553,
+    "es_cv": 0.6897,
+    "ps_mean": 1.0,
+    "ps_variance": 0.0,
+    "ps_sd": 0.0,
+    "ps_cv": 0.0,
+    "sigma_d": 7.403,
+    "t_calculated": 3.107,
+    "degrees_of_freedom": 8,
+    "t_tabulated_p005": 2.306,
+    "significant_at_95pct": true
+  },
+  "gps_noise_sensitivity": [
+    {
+      "gps_error_sigma_m": 0.5,
+      "containment_pass_pct": 100.0,
+      "false_warning_pct": 0.0
+    },
+    {
+      "gps_error_sigma_m": 1.0,
+      "containment_pass_pct": 99.26,
+      "false_warning_pct": 0.74
+    },
+    {
+      "gps_error_sigma_m": 2.0,
+      "containment_pass_pct": 78.12,
+      "false_warning_pct": 21.88
+    },
+    {
+      "gps_error_sigma_m": 3.0,
+      "containment_pass_pct": 49.58,
+      "false_warning_pct": 50.42
+    },
+    {
+      "gps_error_sigma_m": 5.0,
+      "containment_pass_pct": 22.94,
+      "false_warning_pct": 77.06
+    },
+    {
+      "gps_error_sigma_m": 8.0,
+      "containment_pass_pct": 9.06,
+      "false_warning_pct": 90.94
+    }
+  ]
+}

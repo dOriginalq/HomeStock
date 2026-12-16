@@ -54,6 +54,67 @@ class MockDatabase {
     return 'HS-ST-${_storageIdCounter.toString().padLeft(5, '0')}';
   }
 
+  /// Creates and registers a new residence (HomeEntity) for multi-home support.
+  HomeEntity createHome({required String name, String? address}) {
+    final now = DateTime.now();
+    final home = HomeEntity(
+      id: 'home-${(homes.length + 1).toString().padLeft(3, '0')}',
+      ownerId: users.isNotEmpty ? users.first.id : 'user-001',
+      name: name,
+      address: address,
+      createdAt: now,
+      updatedAt: now,
+    );
+    homes.add(home);
+    return home;
+  }
+
+  /// Clears all seeded/existing rooms, storage units, items, and movement
+  /// history so the user starts with a completely clean slate for real-world
+  /// GPS boundary capture and QR registration.
+  void clearAllData() {
+    final now = DateTime.now();
+    homes
+      ..clear()
+      ..add(
+        HomeEntity(
+          id: 'home-001',
+          ownerId: users.isNotEmpty ? users.first.id : 'user-001',
+          name: 'My Home',
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
+    rooms.clear();
+    storageUnits.clear();
+    items.clear();
+    movementRecords.clear();
+    _storageIdCounter = 0;
+
+    notifyRoomsChanged();
+    notifyStorageChanged();
+    notifyItemsChanged();
+    notifyMovementChanged();
+  }
+
+  /// Synchronizes denormalized storageUnitCount and totalItemCount on all rooms.
+  void recalculateRoomCounts() {
+    for (var i = 0; i < rooms.length; i++) {
+      final r = rooms[i];
+      final units = storageUnits
+          .where((s) => s.homeId == r.homeId && s.roomId == r.id)
+          .toList();
+      final totalItems = units.fold<int>(0, (sum, u) => sum + u.itemCount);
+      if (r.storageUnitCount != units.length || r.totalItemCount != totalItems) {
+        rooms[i] = r.copyWith(
+          storageUnitCount: units.length,
+          totalItemCount: totalItems,
+        );
+      }
+    }
+    notifyRoomsChanged();
+  }
+
   void _initializeData() {
     final now = DateTime.now();
 
@@ -66,7 +127,7 @@ class MockDatabase {
     );
     users.add(currentUser);
 
-    // 2. Default Home
+    // 2. Default Homes (multi-home support)
     final defaultHome = HomeEntity(
       id: 'home-001',
       ownerId: currentUser.id,
@@ -75,7 +136,15 @@ class MockDatabase {
       createdAt: now.subtract(const Duration(days: 30)),
       updatedAt: now,
     );
-    homes.add(defaultHome);
+    final secondaryHome = HomeEntity(
+      id: 'home-002',
+      ownerId: currentUser.id,
+      name: 'Lakeview Cottage',
+      address: '14 Pine Shore Road',
+      createdAt: now.subtract(const Duration(days: 15)),
+      updatedAt: now,
+    );
+    homes.addAll([defaultHome, secondaryHome]);
 
     // 3. Bedroom Boundary Polygon (5 points matching reference UI)
     // Points forming the clean room polygon:
@@ -129,6 +198,86 @@ class MockDatabase {
       isComplete: true,
     );
 
+    final livingRoomBoundary = RoomBoundary(
+      roomId: 'room-living',
+      points: [
+        BoundaryPoint(
+          id: 'lr-1',
+          latitude: 37.7755,
+          longitude: -122.4182,
+          capturedAt: now.subtract(const Duration(days: 9)),
+          accuracyMetres: 1.9,
+          index: 0,
+        ),
+        BoundaryPoint(
+          id: 'lr-2',
+          latitude: 37.7755,
+          longitude: -122.4170,
+          capturedAt: now.subtract(const Duration(days: 9)),
+          accuracyMetres: 2.0,
+          index: 1,
+        ),
+        BoundaryPoint(
+          id: 'lr-3',
+          latitude: 37.7745,
+          longitude: -122.4170,
+          capturedAt: now.subtract(const Duration(days: 9)),
+          accuracyMetres: 2.1,
+          index: 2,
+        ),
+        BoundaryPoint(
+          id: 'lr-4',
+          latitude: 37.7745,
+          longitude: -122.4182,
+          capturedAt: now.subtract(const Duration(days: 9)),
+          accuracyMetres: 1.8,
+          index: 3,
+        ),
+      ],
+      capturedAt: now.subtract(const Duration(days: 9)),
+      isComplete: true,
+    );
+
+    final studyRoomBoundary = RoomBoundary(
+      roomId: 'room-study',
+      points: [
+        BoundaryPoint(
+          id: 'sr-1',
+          latitude: 37.7743,
+          longitude: -122.4195,
+          capturedAt: now.subtract(const Duration(days: 8)),
+          accuracyMetres: 1.7,
+          index: 0,
+        ),
+        BoundaryPoint(
+          id: 'sr-2',
+          latitude: 37.7743,
+          longitude: -122.4184,
+          capturedAt: now.subtract(const Duration(days: 8)),
+          accuracyMetres: 2.0,
+          index: 1,
+        ),
+        BoundaryPoint(
+          id: 'sr-3',
+          latitude: 37.7735,
+          longitude: -122.4184,
+          capturedAt: now.subtract(const Duration(days: 8)),
+          accuracyMetres: 1.9,
+          index: 2,
+        ),
+        BoundaryPoint(
+          id: 'sr-4',
+          latitude: 37.7735,
+          longitude: -122.4195,
+          capturedAt: now.subtract(const Duration(days: 8)),
+          accuracyMetres: 1.8,
+          index: 3,
+        ),
+      ],
+      capturedAt: now.subtract(const Duration(days: 8)),
+      isComplete: true,
+    );
+
     // 4. Rooms
     final bedroom = Room(
       id: 'room-bedroom',
@@ -147,8 +296,9 @@ class MockDatabase {
       homeId: defaultHome.id,
       name: 'Living Room',
       description: 'Main living area with media console',
-      storageUnitCount: 2,
-      totalItemCount: 15,
+      boundary: livingRoomBoundary,
+      storageUnitCount: 1,
+      totalItemCount: 2,
       createdAt: now.subtract(const Duration(days: 9)),
       updatedAt: now,
     );
@@ -158,13 +308,67 @@ class MockDatabase {
       homeId: defaultHome.id,
       name: 'Study Room',
       description: 'Home office and library',
-      storageUnitCount: 4,
-      totalItemCount: 28,
+      boundary: studyRoomBoundary,
+      storageUnitCount: 1,
+      totalItemCount: 2,
       createdAt: now.subtract(const Duration(days: 8)),
       updatedAt: now,
     );
 
-    rooms.addAll([bedroom, livingRoom, studyRoom]);
+    // Secondary Home (Lakeview Cottage) Rooms
+    final cabinMainBoundary = RoomBoundary(
+      roomId: 'room-cabin-main',
+      points: [
+        BoundaryPoint(
+          id: 'cm-1',
+          latitude: 38.9399,
+          longitude: -119.9775,
+          capturedAt: now.subtract(const Duration(days: 12)),
+          accuracyMetres: 2.0,
+          index: 0,
+        ),
+        BoundaryPoint(
+          id: 'cm-2',
+          latitude: 38.9399,
+          longitude: -119.9765,
+          capturedAt: now.subtract(const Duration(days: 12)),
+          accuracyMetres: 2.1,
+          index: 1,
+        ),
+        BoundaryPoint(
+          id: 'cm-3',
+          latitude: 38.9390,
+          longitude: -119.9765,
+          capturedAt: now.subtract(const Duration(days: 12)),
+          accuracyMetres: 1.9,
+          index: 2,
+        ),
+        BoundaryPoint(
+          id: 'cm-4',
+          latitude: 38.9390,
+          longitude: -119.9775,
+          capturedAt: now.subtract(const Duration(days: 12)),
+          accuracyMetres: 1.8,
+          index: 3,
+        ),
+      ],
+      capturedAt: now.subtract(const Duration(days: 12)),
+      isComplete: true,
+    );
+
+    final cabinMainRoom = Room(
+      id: 'room-cabin-main',
+      homeId: secondaryHome.id,
+      name: 'Main Cabin',
+      description: 'Open-plan living & gear staging room',
+      boundary: cabinMainBoundary,
+      storageUnitCount: 2,
+      totalItemCount: 3,
+      createdAt: now.subtract(const Duration(days: 12)),
+      updatedAt: now,
+    );
+
+    rooms.addAll([bedroom, livingRoom, studyRoom, cabinMainRoom]);
 
     // 5. Storage Units in Bedroom (Matching UI Screenshot)
     final shelfA = StorageUnit(
@@ -236,7 +440,108 @@ class MockDatabase {
       updatedAt: now,
     );
 
-    storageUnits.addAll([shelfA, drawer1, wardrobe]);
+    final mediaConsole = StorageUnit(
+      id: 'storage-media-console',
+      homeId: defaultHome.id,
+      roomId: livingRoom.id,
+      qrId: 'HS-ST-00045',
+      name: 'Media Console',
+      type: 'Cabinet',
+      description: 'Low oak media cabinet under TV',
+      capacityItems: 30,
+      expectedCategories: const ['Electronics', 'Household'],
+      position: StoragePosition(
+        storageId: 'storage-media-console',
+        latitude: 37.7751,
+        longitude: -122.4176,
+        accuracyMetres: 2.0,
+        registeredAt: now.subtract(const Duration(days: 4)),
+      ),
+      itemCount: 2,
+      isPositionRegistered: true,
+      createdAt: now.subtract(const Duration(days: 4)),
+      updatedAt: now,
+    );
+
+    final studyCabinet = StorageUnit(
+      id: 'storage-study-cabinet',
+      homeId: defaultHome.id,
+      roomId: studyRoom.id,
+      qrId: 'HS-ST-00046',
+      name: 'Study Cabinet',
+      type: 'Cabinet',
+      description: 'Lockable filing and gear cabinet in Study Room',
+      capacityItems: 40,
+      expectedCategories: const ['Documents', 'Electronics', 'Books'],
+      position: StoragePosition(
+        storageId: 'storage-study-cabinet',
+        latitude: 37.7739,
+        longitude: -122.4190,
+        accuracyMetres: 1.9,
+        registeredAt: now.subtract(const Duration(days: 6)),
+      ),
+      itemCount: 2,
+      isPositionRegistered: true,
+      createdAt: now.subtract(const Duration(days: 6)),
+      updatedAt: now,
+    );
+
+    final cabinGearLocker = StorageUnit(
+      id: 'storage-cabin-locker',
+      homeId: secondaryHome.id,
+      roomId: cabinMainRoom.id,
+      qrId: 'HS-ST-00047',
+      name: 'Gear Locker',
+      type: 'Cupboard',
+      description: 'Waterproof outdoor gear & lantern locker',
+      capacityItems: 35,
+      expectedCategories: const ['Sports', 'Tools', 'Household'],
+      position: StoragePosition(
+        storageId: 'storage-cabin-locker',
+        latitude: 38.9395,
+        longitude: -119.9770,
+        accuracyMetres: 2.1,
+        registeredAt: now.subtract(const Duration(days: 10)),
+      ),
+      itemCount: 2,
+      isPositionRegistered: true,
+      createdAt: now.subtract(const Duration(days: 10)),
+      updatedAt: now,
+    );
+
+    final cabinPantryBox = StorageUnit(
+      id: 'storage-cabin-box',
+      homeId: secondaryHome.id,
+      roomId: cabinMainRoom.id,
+      qrId: 'HS-ST-00048',
+      name: 'Pantry Bin',
+      type: 'Box',
+      description: 'Sealed dry goods & camping cookware bin',
+      capacityItems: 25,
+      expectedCategories: const ['Kitchen', 'Food'],
+      position: StoragePosition(
+        storageId: 'storage-cabin-box',
+        latitude: 38.9393,
+        longitude: -119.9768,
+        accuracyMetres: 2.3,
+        registeredAt: now.subtract(const Duration(days: 9)),
+      ),
+      itemCount: 1,
+      isPositionRegistered: true,
+      createdAt: now.subtract(const Duration(days: 9)),
+      updatedAt: now,
+    );
+
+    _storageIdCounter = 48;
+    storageUnits.addAll([
+      shelfA,
+      drawer1,
+      wardrobe,
+      mediaConsole,
+      studyCabinet,
+      cabinGearLocker,
+      cabinPantryBox,
+    ]);
 
     // 6. Items inside Storage Units
     items.addAll([
@@ -375,6 +680,96 @@ class MockDatabase {
         quantity: 3,
         description: 'Slim straight fit dark wash jeans',
         createdAt: now.subtract(const Duration(days: 1)),
+        updatedAt: now,
+      ),
+
+      // Living Room - Media Console
+      Item(
+        id: 'item-013',
+        homeId: defaultHome.id,
+        currentStorageId: mediaConsole.id,
+        name: 'Bluetooth Soundbar Remote',
+        category: 'Electronics',
+        quantity: 1,
+        description: 'Replacement IR & Bluetooth remote control',
+        tags: const ['living room', 'audio', 'remote'],
+        createdAt: now.subtract(const Duration(days: 3)),
+        updatedAt: now,
+      ),
+      Item(
+        id: 'item-014',
+        homeId: defaultHome.id,
+        currentStorageId: mediaConsole.id,
+        name: 'Board Game Collection',
+        category: 'Toys',
+        quantity: 1,
+        description: 'Catan and Ticket to Ride boxed sets',
+        tags: const ['games', 'family'],
+        createdAt: now.subtract(const Duration(days: 3)),
+        updatedAt: now,
+      ),
+
+      // Study Room - Study Cabinet
+      Item(
+        id: 'item-015',
+        homeId: defaultHome.id,
+        currentStorageId: studyCabinet.id,
+        name: 'Tax Return Archive Folder',
+        category: 'Documents',
+        quantity: 1,
+        description: '2023-2026 financial filings and receipts',
+        tags: const ['tax', 'finance', 'important'],
+        createdAt: now.subtract(const Duration(days: 6)),
+        updatedAt: now,
+      ),
+      Item(
+        id: 'item-016',
+        homeId: defaultHome.id,
+        currentStorageId: studyCabinet.id,
+        name: 'Portable SSD 2TB Backup',
+        category: 'Electronics',
+        quantity: 1,
+        description: 'Encrypted USB-C solid state drive',
+        tags: const ['backup', 'storage', 'usb-c'],
+        createdAt: now.subtract(const Duration(days: 5)),
+        updatedAt: now,
+      ),
+
+      // Lakeview Cottage (home-002) Items
+      Item(
+        id: 'item-101',
+        homeId: secondaryHome.id,
+        currentStorageId: cabinGearLocker.id,
+        name: 'Rechargeable LED Camp Lantern',
+        category: 'Household',
+        quantity: 2,
+        description: 'Water-resistant 1000-lumen lantern',
+        tags: const ['camping', 'emergency', 'light'],
+        createdAt: now.subtract(const Duration(days: 10)),
+        updatedAt: now,
+      ),
+      Item(
+        id: 'item-102',
+        homeId: secondaryHome.id,
+        currentStorageId: cabinGearLocker.id,
+        name: 'Multi-Tool & Utility Kit',
+        category: 'Tools',
+        quantity: 1,
+        description: 'Stainless steel folding multi-tool with bit set',
+        tags: const ['tools', 'repair'],
+        createdAt: now.subtract(const Duration(days: 9)),
+        updatedAt: now,
+      ),
+      Item(
+        id: 'item-103',
+        homeId: secondaryHome.id,
+        currentStorageId: cabinPantryBox.id,
+        name: 'Titanium Camp Stove & Kettle',
+        category: 'Kitchen',
+        quantity: 1,
+        description: 'Compact backpacking stove and 1L kettle',
+        tags: const ['cooking', 'outdoor'],
+        createdAt: now.subtract(const Duration(days: 8)),
         updatedAt: now,
       ),
     ]);

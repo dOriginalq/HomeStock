@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
-import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/services/spatial_service.dart';
@@ -31,6 +30,7 @@ class RoomMapWidget extends ConsumerStatefulWidget {
 
 class _RoomMapWidgetState extends ConsumerState<RoomMapWidget> {
   double _zoomScale = 1.0;
+  bool _showSpatialMetrics = false;
   final _spatialService = const SpatialService();
 
   void _zoomIn() {
@@ -74,92 +74,205 @@ class _RoomMapWidgetState extends ConsumerState<RoomMapWidget> {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
-        child: Stack(
-          children: [
-            // 1. Spatial Boundary Canvas
-            Positioned.fill(
-              child: Transform.scale(
-                scale: _zoomScale,
-                child: CustomPaint(
-                  painter: _RoomBoundaryPainter(
-                    boundaryPoints: room?.boundary?.points ?? _defaultBoundaryPoints(),
+        child: room == null || !room.hasBoundary
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.crop_free_rounded,
+                        size: 52,
+                        color: AppColors.primary,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        room == null
+                            ? 'No Room Mapped Yet'
+                            : '${room.name} Has No Boundary Yet',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.titleMedium.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        room == null
+                            ? 'Create a room and walk its corners with GPS to draw its real spatial boundary.'
+                            : 'Walk the corners of ${room.name} with GPS to map its real room polygon.',
+                        textAlign: TextAlign.center,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          if (room == null) {
+                            context.push(RouteNames.addRoom);
+                          } else {
+                            context.push(
+                              '${RouteNames.addRoom}/boundary',
+                              extra: room.id,
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.add_location_alt_rounded, size: 18),
+                        label: Text(
+                          room == null ? 'Add First Room' : 'Map Boundary with GPS',
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ),
+              )
+            : LayoutBuilder(
+                builder: (context, constraints) {
+                  final mapWidth = constraints.maxWidth;
+                  final mapHeight = constraints.maxHeight;
+                  final activeBoundary = room.boundary!.points;
+                  final areaSqM =
+                      _spatialService.polygonAreaMetres(activeBoundary);
+                  final perimeterM =
+                      _spatialService.polygonPerimeterMetres(activeBoundary);
 
-            // 2. Storage Unit Markers
-            ...storageUnits.map((unit) {
-              return _buildStorageMarker(context, unit, room);
-            }),
+                  return Stack(
+                    children: [
+                      // 1. Spatial Boundary Canvas
+                      Positioned.fill(
+                        child: Transform.scale(
+                          scale: _zoomScale,
+                          child: CustomPaint(
+                            painter: _RoomBoundaryPainter(
+                              boundaryPoints: activeBoundary,
+                              spatialService: _spatialService,
+                            ),
+                          ),
+                        ),
+                      ),
 
-            // 3. Left Controls: Recenter, Zoom In, Zoom Out
-            Positioned(
-              left: 14,
-              top: 100,
-              child: Column(
-                children: [
-                  _buildFloatingMapButton(
-                    icon: Icons.my_location_rounded,
-                    onTap: _recenter,
-                    tooltip: 'Recenter',
-                  ),
-                  const SizedBox(height: 10),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x10000000),
-                          blurRadius: 8,
-                          offset: Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        _buildMapIconAction(
-                          icon: Icons.add_rounded,
-                          onTap: _zoomIn,
-                          tooltip: 'Zoom In',
-                        ),
-                        Container(
-                          width: 24,
-                          height: 1,
-                          color: const Color(0xFFF0F0F0),
-                        ),
-                        _buildMapIconAction(
-                          icon: Icons.remove_rounded,
-                          onTap: _zoomOut,
-                          tooltip: 'Zoom Out',
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
+                      // 2. Storage Unit Markers
+                      ...storageUnits.asMap().entries.map((entry) {
+                        return _buildStorageMarker(
+                          context,
+                          entry.value,
+                          room,
+                          mapWidth,
+                          mapHeight,
+                          entry.key,
+                          storageUnits.length,
+                        );
+                      }),
 
-            // 4. Right Bottom Layer Button
-            Positioned(
-              right: 14,
-              bottom: 14,
-              child: _buildFloatingMapButton(
-                icon: Icons.layers_outlined,
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Map layer: Spatial Boundary View'),
-                      duration: Duration(seconds: 1),
-                    ),
+                      // 2b. Optional Spatial Telemetry Layer Badge
+                      if (_showSpatialMetrics)
+                        Positioned(
+                          top: 12,
+                          right: 12,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xE6FFFFFF),
+                              borderRadius: BorderRadius.circular(10),
+                              border:
+                                  Border.all(color: const Color(0xFFC8E6C9)),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  '${activeBoundary.length} corners • ${areaSqM.toStringAsFixed(1)} m²',
+                                  style: AppTypography.labelSmall.copyWith(
+                                    color: AppColors.primary,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                Text(
+                                  'Perimeter: ${perimeterM.toStringAsFixed(1)} m',
+                                  style: AppTypography.bodySmall.copyWith(
+                                    color: AppColors.textSecondary,
+                                    fontSize: 10,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                      // 3. Left Controls: Recenter, Zoom In, Zoom Out
+                      Positioned(
+                        left: 14,
+                        top: 100,
+                        child: Column(
+                          children: [
+                            _buildFloatingMapButton(
+                              icon: Icons.my_location_rounded,
+                              onTap: _recenter,
+                              tooltip: 'Recenter',
+                            ),
+                            const SizedBox(height: 10),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x10000000),
+                                    blurRadius: 8,
+                                    offset: Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                children: [
+                                  _buildMapIconAction(
+                                    icon: Icons.add_rounded,
+                                    onTap: _zoomIn,
+                                    tooltip: 'Zoom In',
+                                  ),
+                                  Container(
+                                    width: 24,
+                                    height: 1,
+                                    color: const Color(0xFFF0F0F0),
+                                  ),
+                                  _buildMapIconAction(
+                                    icon: Icons.remove_rounded,
+                                    onTap: _zoomOut,
+                                    tooltip: 'Zoom Out',
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // 4. Right Bottom Layer Button
+                      Positioned(
+                        right: 14,
+                        bottom: 14,
+                        child: _buildFloatingMapButton(
+                          icon: _showSpatialMetrics
+                              ? Icons.layers_rounded
+                              : Icons.layers_outlined,
+                          onTap: () {
+                            setState(
+                              () => _showSpatialMetrics = !_showSpatialMetrics,
+                            );
+                          },
+                          tooltip: 'Toggle Spatial Metrics Layer',
+                        ),
+                      ),
+                    ],
                   );
                 },
-                tooltip: 'Layers',
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -167,112 +280,127 @@ class _RoomMapWidgetState extends ConsumerState<RoomMapWidget> {
   Widget _buildStorageMarker(
     BuildContext context,
     StorageUnit unit,
-    Room? room,
+    Room room,
+    double mapWidth,
+    double mapHeight,
+    int index,
+    int totalCount,
   ) {
-    // Relative positioning based on storage unit name or position
-    // Matches the reference layout: Shelf A (top middle), Drawer 1 (bottom left), Wardrobe (bottom right)
-    double topPercent = 0.35;
-    double leftPercent = 0.5;
+    // Project real registered GPS position using the exact same aspect-preserving
+    // coordinate transform as the drawn room polygon.
+    double posX = mapWidth * (0.28 + ((index % 3) * 0.22));
+    double posY = mapHeight * (0.26 + ((index ~/ 3) * 0.26));
+    bool isOutsideBoundary = false;
 
-    if (unit.name.toLowerCase().contains('shelf')) {
-      topPercent = 0.18;
-      leftPercent = 0.44;
-    } else if (unit.name.toLowerCase().contains('drawer')) {
-      topPercent = 0.58;
-      leftPercent = 0.24;
-    } else if (unit.name.toLowerCase().contains('wardrobe')) {
-      topPercent = 0.52;
-      leftPercent = 0.64;
-    } else {
-      // Calculate from GPS position relative to room boundary if available
-      if (unit.position != null && room?.boundary != null) {
-        final norm = _spatialService.normalisePointToCanvas(
-          latitude: unit.position!.latitude,
-          longitude: unit.position!.longitude,
-          polygonPoints: room!.boundary!.points,
-          canvasWidth: 320,
-          canvasHeight: 320,
-        );
-        if (norm != null) {
-          leftPercent = (norm.$1 / 320).clamp(0.15, 0.75);
-          topPercent = (norm.$2 / 320).clamp(0.15, 0.75);
-        }
+    if (unit.position != null && room.boundary != null) {
+      final orderedBoundary =
+          _spatialService.orderVerticesCounterClockwise(room.boundary!.points);
+      final pip = _spatialService.isPointInBoundary(
+        latitude: unit.position!.latitude,
+        longitude: unit.position!.longitude,
+        boundary: room.boundary!,
+      );
+      isOutsideBoundary = pip.isFailure;
+
+      final norm = _spatialService.normalisePointAspectPreserving(
+        latitude: unit.position!.latitude,
+        longitude: unit.position!.longitude,
+        polygonPoints: orderedBoundary,
+        canvasWidth: mapWidth,
+        canvasHeight: mapHeight,
+        paddingFraction: 0.16,
+      );
+      if (norm != null) {
+        posX = norm.$1.clamp(36.0, mapWidth - 36.0);
+        posY = norm.$2.clamp(32.0, mapHeight - 54.0);
       }
     }
 
     return Positioned(
-      top: 380 * topPercent * _zoomScale,
-      left: 340 * leftPercent * _zoomScale,
-      child: GestureDetector(
-        onTap: () {
-          ref.read(homeControllerProvider.notifier).selectStorageMarker(unit);
-          context.push('${RouteNames.storageDetail}/${unit.id}');
-        },
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Marker Green Speech Bubble Pin
-            Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                color: Color(0xFF2E7D32),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Color(0x252E7D32),
-                    blurRadius: 6,
-                    offset: Offset(0, 3),
+      top: (posY * _zoomScale).clamp(28.0, mapHeight - 54.0),
+      left: (posX * _zoomScale).clamp(36.0, mapWidth - 36.0),
+      child: FractionalTranslation(
+        translation: const Offset(-0.5, -0.3),
+        child: GestureDetector(
+          onTap: () {
+            ref.read(homeControllerProvider.notifier).selectStorageMarker(unit);
+            context.push('${RouteNames.storageDetail}/${unit.id}');
+          },
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Marker Pin (green when inside boundary, amber when outside)
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  color: isOutsideBoundary
+                      ? AppColors.warning
+                      : const Color(0xFF2E7D32),
+                  shape: BoxShape.circle,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x252E7D32),
+                      blurRadius: 6,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: Icon(
+                    _getStorageIcon(unit.type),
+                    color: Colors.white,
+                    size: 16,
                   ),
-                ],
-              ),
-              child: Center(
-                child: Icon(
-                  _getStorageIcon(unit.type),
-                  color: Colors.white,
-                  size: 16,
                 ),
               ),
-            ),
-            const SizedBox(height: 4),
+              const SizedBox(height: 4),
 
-            // White Floating Label Card
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x12000000),
-                    blurRadius: 8,
-                    offset: Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    unit.name,
-                    style: AppTypography.labelLarge.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                      fontSize: 12,
+              // White Floating Label Card
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                  border: isOutsideBoundary
+                      ? Border.all(color: AppColors.warning, width: 1.2)
+                      : null,
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x12000000),
+                      blurRadius: 8,
+                      offset: Offset(0, 2),
                     ),
-                  ),
-                  Text(
-                    '${unit.itemCount} items',
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textTertiary,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      unit.name,
+                      style: AppTypography.labelLarge.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                        fontSize: 12,
+                      ),
                     ),
-                  ),
-                ],
+                    Text(
+                      isOutsideBoundary
+                          ? 'Outside room • ${unit.itemCount} items'
+                          : '${unit.itemCount} items',
+                      style: AppTypography.bodySmall.copyWith(
+                        color: isOutsideBoundary
+                            ? AppColors.warning
+                            : AppColors.textTertiary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -344,46 +472,41 @@ class _RoomMapWidgetState extends ConsumerState<RoomMapWidget> {
       ),
     );
   }
-
-  List<BoundaryPoint> _defaultBoundaryPoints() {
-    final now = DateTime.now();
-    return [
-      BoundaryPoint(id: '1', latitude: 37.7755, longitude: -122.4195, capturedAt: now, index: 0),
-      BoundaryPoint(id: '2', latitude: 37.7755, longitude: -122.4184, capturedAt: now, index: 1),
-      BoundaryPoint(id: '3', latitude: 37.7745, longitude: -122.4184, capturedAt: now, index: 2),
-      BoundaryPoint(id: '4', latitude: 37.7745, longitude: -122.4195, capturedAt: now, index: 3),
-    ];
-  }
 }
 
-/// CustomPainter rendering the room's clean polygon boundary with green border,
-/// soft mint fill, circular vertex handles, and architectural accents (door/window markers).
+/// CustomPainter rendering the room's captured polygon boundary ordered
+/// counter-clockwise around its centroid and projected with aspect-ratio
+/// preservation, with green border, soft mint fill, and corner vertex handles.
 class _RoomBoundaryPainter extends CustomPainter {
-  _RoomBoundaryPainter({required this.boundaryPoints});
+  _RoomBoundaryPainter({
+    required this.boundaryPoints,
+    required this.spatialService,
+  });
 
   final List<BoundaryPoint> boundaryPoints;
+  final SpatialService spatialService;
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (boundaryPoints.isEmpty) return;
+    if (boundaryPoints.length < 3) return;
 
-    final marginH = size.width * 0.16;
-    final marginV = size.height * 0.14;
-    final w = size.width - (2 * marginH);
-    final h = size.height - (2 * marginV);
+    // Draw the exact saved room boundary (ordered CCW) so the 2D floorplan
+    // matches the QR ray-casting containment boundary 1:1.
+    final ordered = spatialService.orderVerticesCounterClockwise(boundaryPoints);
+    final normalised = spatialService.normaliseAspectPreserving(
+      points: ordered,
+      canvasWidth: size.width,
+      canvasHeight: size.height,
+      paddingFraction: 0.16,
+    );
+    if (normalised.length < 3) return;
 
-    // Polygon coordinates (clean rectangular/spatial polygon with subtle top window and bottom door)
-    final p1 = Offset(marginH, marginV);
-    final p2 = Offset(marginH + w, marginV);
-    final p3 = Offset(marginH + w, marginV + h);
-    final p4 = Offset(marginH, marginV + h);
-
-    final path = Path()
-      ..moveTo(p1.dx, p1.dy)
-      ..lineTo(p2.dx, p2.dy)
-      ..lineTo(p3.dx, p3.dy)
-      ..lineTo(p4.dx, p4.dy)
-      ..close();
+    final offsets = normalised.map((pt) => Offset(pt.$1, pt.$2)).toList();
+    final path = Path()..moveTo(offsets.first.dx, offsets.first.dy);
+    for (var i = 1; i < offsets.length; i++) {
+      path.lineTo(offsets[i].dx, offsets[i].dy);
+    }
+    path.close();
 
     // 1. Fill Paint (Subtle Light Green)
     final fillPaint = Paint()
@@ -400,41 +523,7 @@ class _RoomBoundaryPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(path, strokePaint);
 
-    // 3. Top Window Architectural Indicator (subtle light double-pane)
-    final windowWidth = w * 0.38;
-    final windowLeft = marginH + (w - windowWidth) / 2;
-    final windowRect = Rect.fromLTWH(windowLeft, marginV - 4, windowWidth, 8);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(windowRect, const Radius.circular(3)),
-      Paint()..color = const Color(0xFFD4E7D5),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(windowRect, const Radius.circular(3)),
-      Paint()
-        ..color = const Color(0xFF90C295)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2,
-    );
-
-    // 4. Bottom Door Swing Indicator (Clean architectural arc)
-    final doorWidth = w * 0.22;
-    final doorLeft = marginH + w * 0.58;
-    final doorArcRect = Rect.fromCircle(
-      center: Offset(doorLeft, marginV + h),
-      radius: doorWidth,
-    );
-    canvas.drawArc(
-      doorArcRect,
-      -3.14159 / 2,
-      3.14159 / 2,
-      false,
-      Paint()
-        ..color = const Color(0xFFB0D8B4)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5,
-    );
-
-    // 5. Corner Vertex Handles (Green Circles matching reference UI)
+    // 3. Corner Vertex Handles (Green Circles)
     final cornerHandlePaint = Paint()
       ..color = Colors.white
       ..style = PaintingStyle.fill;
@@ -443,22 +532,13 @@ class _RoomBoundaryPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5;
 
-    final corners = [
-      p1,
-      p2,
-      p3,
-      p4,
-      Offset(marginH, marginV + h / 2),
-      Offset(marginH + w, marginV + h / 2),
-      Offset(marginH + w * 0.58, marginV + h),
-    ];
-
-    for (final corner in corners) {
+    for (final corner in offsets) {
       canvas.drawCircle(corner, 6.0, cornerHandlePaint);
       canvas.drawCircle(corner, 6.0, cornerBorderPaint);
     }
   }
 
   @override
-  bool shouldRepaint(covariant _RoomBoundaryPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _RoomBoundaryPainter oldDelegate) =>
+      oldDelegate.boundaryPoints != boundaryPoints;
 }

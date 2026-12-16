@@ -25,9 +25,12 @@ dependencies:
   # Navigation
   go_router: ^14.3.0
 
-  # QR Code
+  # QR Code & PDF Label Export
   qr_flutter: ^4.1.0
   mobile_scanner: ^5.2.3
+  pdf: ^3.11.1
+  path_provider: ^2.1.4
+  open_filex: ^4.5.0
 
   # Location
   geolocator: ^13.0.2

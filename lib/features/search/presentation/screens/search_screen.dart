@@ -2,17 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/config/repository_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/route_names.dart';
+import '../../../home/presentation/controllers/home_controller.dart';
 import '../../domain/entities/item_search_result.dart';
 import '../../domain/repositories/search_repository.dart';
-import '../../data/repositories/mock_search_repository.dart';
 
 final searchRepositoryProvider = Provider<SearchRepository>((ref) {
-  return MockSearchRepository();
+  return ref.watch(appSearchRepositoryProvider);
 });
 
 class SearchScreen extends ConsumerStatefulWidget {
@@ -25,6 +26,8 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _searchController = TextEditingController();
   String _selectedCategory = '';
+  String _selectedRoomId = '';
+  String? _lastHomeId;
   List<ItemSearchResult> _results = [];
   bool _isSearching = false;
 
@@ -43,13 +46,17 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Future<void> _performSearch() async {
     setState(() => _isSearching = true);
     final searchRepo = ref.read(searchRepositoryProvider);
+    final homeId = ref.read(activeHomeIdProvider);
+    _lastHomeId = homeId;
 
     final res = await searchRepo.searchItems(
-      homeId: 'home-001',
+      homeId: homeId,
       query: _searchController.text,
       categoryFilter: _selectedCategory.isNotEmpty ? _selectedCategory : null,
+      roomIdFilter: _selectedRoomId.isNotEmpty ? _selectedRoomId : null,
     );
 
+    if (!mounted) return;
     res.when(
       success: (list) => setState(() => _results = list),
       failure: (_) => setState(() => _results = []),
@@ -59,6 +66,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final activeHomeId = ref.watch(activeHomeIdProvider);
+    final rooms = ref.watch(homeControllerProvider).rooms;
+    if (_lastHomeId != null && _lastHomeId != activeHomeId) {
+      _selectedRoomId = '';
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _performSearch();
+      });
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -69,7 +85,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           children: [
             // Search Input Field
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.lg,
+                AppSpacing.lg,
+                AppSpacing.sm,
+              ),
               child: TextField(
                 controller: _searchController,
                 autofocus: false,
@@ -89,6 +110,45 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 ),
               ),
             ),
+
+            // Room Filter Chips
+            if (rooms.isNotEmpty) ...[
+              SizedBox(
+                height: 36,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: const Text('All Rooms'),
+                        selected: _selectedRoomId.isEmpty,
+                        onSelected: (_) {
+                          setState(() => _selectedRoomId = '');
+                          _performSearch();
+                        },
+                      ),
+                    ),
+                    ...rooms.map((room) {
+                      final isSelected = _selectedRoomId == room.id;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(room.name),
+                          selected: isSelected,
+                          onSelected: (val) {
+                            setState(() => _selectedRoomId = val ? room.id : '');
+                            _performSearch();
+                          },
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
 
             // Category Filter Chips
             SizedBox(

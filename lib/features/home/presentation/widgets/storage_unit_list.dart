@@ -160,18 +160,44 @@ class _StorageUnitCard extends StatelessWidget {
                   ),
                 ),
 
-                // More options button (horizontal 3 dots inside subtle rounded box)
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF7FAF7),
-                    borderRadius: BorderRadius.circular(8),
+                // More options button
+                PopupMenuButton<String>(
+                  padding: EdgeInsets.zero,
+                  icon: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF7FAF7),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.more_horiz_rounded,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.more_horiz_rounded,
-                    color: AppColors.primary,
-                    size: 20,
-                  ),
+                  onSelected: (value) {
+                    if (value == 'details') {
+                      context.push('${RouteNames.storageDetail}/${unit.id}');
+                    } else if (value == 'add_item') {
+                      context.push(RouteNames.addItem, extra: unit.id);
+                    } else if (value == 'scan') {
+                      context.push(RouteNames.qrScanner);
+                    }
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(
+                      value: 'details',
+                      child: Text('Open & View QR Label'),
+                    ),
+                    PopupMenuItem(
+                      value: 'add_item',
+                      child: Text('Add Item Here'),
+                    ),
+                    PopupMenuItem(
+                      value: 'scan',
+                      child: Text('Scan QR / Update GPS'),
+                    ),
+                  ],
                 ),
                 const SizedBox(width: 8),
 

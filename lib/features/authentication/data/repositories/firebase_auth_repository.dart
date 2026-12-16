@@ -12,17 +12,25 @@ class FirebaseAuthRepository implements AuthRepository {
 
   final FirebaseAuth _auth;
 
-  @override
-  Stream<UserEntity?> watchAuthState() {
-    return _auth.authStateChanges().map((user) {
-      if (user == null) return null;
-      return UserEntity(
+  UserEntity _mapUser(User user) => UserEntity(
         id: user.uid,
         email: user.email ?? '',
         displayName: user.displayName ?? '',
         createdAt: user.metadata.creationTime ?? DateTime.now(),
       );
+
+  @override
+  Stream<UserEntity?> authStateChanges() {
+    return _auth.authStateChanges().map((user) {
+      if (user == null) return null;
+      return _mapUser(user);
     });
+  }
+
+  @override
+  UserEntity? get currentUser {
+    final user = _auth.currentUser;
+    return user == null ? null : _mapUser(user);
   }
 
   @override
@@ -30,17 +38,10 @@ class FirebaseAuthRepository implements AuthRepository {
     final user = _auth.currentUser;
     if (user == null) {
       return Result.failure(
-        AuthFailure(message: 'No user is currently signed in.'),
+        const AuthFailure(message: 'No user is currently signed in.'),
       );
     }
-    return Result.success(
-      UserEntity(
-        id: user.uid,
-        email: user.email ?? '',
-        displayName: user.displayName ?? '',
-        createdAt: user.metadata.creationTime ?? DateTime.now(),
-      ),
-    );
+    return Result.success(_mapUser(user));
   }
 
   @override
@@ -56,17 +57,10 @@ class FirebaseAuthRepository implements AuthRepository {
       final user = cred.user;
       if (user == null) {
         return Result.failure(
-          AuthFailure(message: 'Sign in failed: user object null'),
+          const AuthFailure(message: 'Sign in failed: user object null'),
         );
       }
-      return Result.success(
-        UserEntity(
-          id: user.uid,
-          email: user.email ?? '',
-          displayName: user.displayName ?? '',
-          createdAt: user.metadata.creationTime ?? DateTime.now(),
-        ),
-      );
+      return Result.success(_mapUser(user));
     } on FirebaseAuthException catch (e) {
       return Result.failure(
         AuthFailure(
@@ -83,7 +77,7 @@ class FirebaseAuthRepository implements AuthRepository {
   Future<Result<UserEntity>> registerWithEmail({
     required String email,
     required String password,
-    required String displayName,
+    String? displayName,
   }) async {
     try {
       final cred = await _auth.createUserWithEmailAndPassword(
@@ -93,15 +87,18 @@ class FirebaseAuthRepository implements AuthRepository {
       final user = cred.user;
       if (user == null) {
         return Result.failure(
-          AuthFailure(message: 'Registration failed: user object null'),
+          const AuthFailure(message: 'Registration failed: user object null'),
         );
       }
-      await user.updateDisplayName(displayName.trim());
+      final trimmedName = displayName?.trim();
+      if (trimmedName != null && trimmedName.isNotEmpty) {
+        await user.updateDisplayName(trimmedName);
+      }
       return Result.success(
         UserEntity(
           id: user.uid,
           email: user.email ?? '',
-          displayName: displayName.trim(),
+          displayName: trimmedName ?? user.displayName ?? '',
           createdAt: user.metadata.creationTime ?? DateTime.now(),
         ),
       );
@@ -109,6 +106,29 @@ class FirebaseAuthRepository implements AuthRepository {
       return Result.failure(
         AuthFailure(
           message: e.message ?? 'Registration error',
+          code: e.code,
+        ),
+      );
+    } catch (e) {
+      return Result.failure(UnexpectedFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<UserEntity>> signInAnonymously() async {
+    try {
+      final cred = await _auth.signInAnonymously();
+      final user = cred.user;
+      if (user == null) {
+        return Result.failure(
+          const AuthFailure(message: 'Anonymous sign in failed: user null'),
+        );
+      }
+      return Result.success(_mapUser(user));
+    } on FirebaseAuthException catch (e) {
+      return Result.failure(
+        AuthFailure(
+          message: e.message ?? 'Anonymous sign in error',
           code: e.code,
         ),
       );

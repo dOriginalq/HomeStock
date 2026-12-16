@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/config/repository_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
-import '../../../inventory/data/repositories/mock_item_repository.dart';
 import '../../../inventory/domain/entities/item.dart';
-import '../../../inventory/presentation/screens/item_detail_screen.dart';
-import '../../home/presentation/controllers/home_controller.dart';
+import '../../../storage/presentation/screens/storage_detail_screen.dart';
+import '../controllers/home_controller.dart';
 
 /// Renders a category summary of items stored in the currently selected room.
 class CategoryBreakdownWidget extends ConsumerWidget {
@@ -18,9 +18,10 @@ class CategoryBreakdownWidget extends ConsumerWidget {
     final homeState = ref.watch(homeControllerProvider);
     final storageUnits = homeState.storageUnits;
     final itemRepo = ref.watch(itemRepositoryProvider);
+    final homeId = ref.watch(activeHomeIdProvider);
 
     return StreamBuilder<List<Item>>(
-      stream: itemRepo.watchAllItems('home-001'),
+      stream: itemRepo.watchAllItems(homeId),
       builder: (context, snapshot) {
         final allItems = snapshot.data ?? [];
         final roomStorageIds = storageUnits.map((s) => s.id).toSet();

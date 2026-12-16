@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import '../../features/rooms/domain/entities/boundary_point.dart';
 import '../../features/rooms/domain/entities/room.dart';
-import '../../features/rooms/domain/entities/room_boundary.dart';
 import '../../features/storage/domain/entities/storage_unit.dart';
 
 /// Utility to export and import HomeStock rooms and storage units to/from standard

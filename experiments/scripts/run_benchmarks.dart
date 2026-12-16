@@ -91,6 +91,43 @@ void main() async {
     metadata: {'iterations': 500},
   );
 
+  // 5. Scaling Benchmark: 500-Item Synthetic Home (10 rooms, 50 storage units, 500 items)
+  final syntheticFile = File('experiments/datasets/synthetic_home_500.json');
+  if (syntheticFile.existsSync()) {
+    final syntheticJson =
+        jsonDecode(syntheticFile.readAsStringSync()) as Map<String, dynamic>;
+    final synItems = (syntheticJson['items'] as List).cast<Map<String, dynamic>>();
+    final synUnits = {
+      for (final u in (syntheticJson['storage_units'] as List).cast<Map<String, dynamic>>())
+        u['id'] as String: u,
+    };
+    final synRooms = {
+      for (final r in (syntheticJson['rooms'] as List).cast<Map<String, dynamic>>())
+        r['id'] as String: r,
+    };
+    final scaleQueries = ['camera', 'passport', 'hdmi', 'drill', 'jacket'];
+
+    await instrumentation.measure(
+      name: 'HierarchicalItemSearch_500Items_1k_Batch',
+      action: () async {
+        for (int i = 0; i < 1000; i++) {
+          final q = scaleQueries[i % scaleQueries.length];
+          for (final item in synItems) {
+            final name = (item['name'] as String).toLowerCase();
+            final cat = (item['category'] as String).toLowerCase();
+            if (name.contains(q) || cat.contains(q)) {
+              final unit = synUnits[item['current_storage_id']];
+              if (unit != null) {
+                synRooms[unit['room_id']];
+              }
+            }
+          }
+        }
+      },
+      metadata: {'iterations': 1000, 'item_count': synItems.length, 'rooms': synRooms.length, 'storage_units': synUnits.length},
+    );
+  }
+
   final results = instrumentation.exportJson();
   final outDir = Directory('experiments/results');
   if (!outDir.existsSync()) {

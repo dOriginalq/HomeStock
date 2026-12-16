@@ -6,7 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
-import '../../../../shared/widgets/hs_icon.dart';
+import '../widgets/category_breakdown_widget.dart';
 import '../widgets/quick_actions_bar.dart';
 import '../widgets/room_map_widget.dart';
 import '../widgets/room_selector.dart';
@@ -132,6 +132,19 @@ class _HomeBody extends ConsumerWidget {
                 0,
               ),
               child: QuickActionsBar(),
+            ),
+          ),
+
+          // Category breakdown summary for selected room
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.lg,
+                AppSpacing.lg,
+                0,
+              ),
+              child: CategoryBreakdownWidget(),
             ),
           ),
 

@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:homestock/core/errors/failures.dart';
-import 'package:homestock/core/result/result.dart';
 import 'package:homestock/core/services/spatial_service.dart';
 import 'package:homestock/features/rooms/domain/entities/boundary_point.dart';
 import 'package:homestock/features/rooms/domain/entities/room_boundary.dart';

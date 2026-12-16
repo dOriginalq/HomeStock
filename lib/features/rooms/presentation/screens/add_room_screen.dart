@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/config/repository_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
@@ -38,8 +39,9 @@ class _AddRoomScreenState extends ConsumerState<AddRoomScreen> {
 
     setState(() => _isSubmitting = true);
     final roomRepo = ref.read(roomRepositoryProvider);
+    final homeId = ref.read(activeHomeIdProvider);
     final result = await roomRepo.createRoom(
-      homeId: 'home-001',
+      homeId: homeId,
       name: name,
       description: _descController.text.trim().isNotEmpty
           ? _descController.text.trim()

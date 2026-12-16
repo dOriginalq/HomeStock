@@ -2,31 +2,31 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../shared/data/mock_database.dart';
-import '../../../rooms/data/repositories/mock_room_repository.dart';
+import '../../../../app/config/repository_providers.dart';
 import '../../../rooms/domain/entities/room.dart';
 import '../../../rooms/domain/repositories/room_repository.dart';
-import '../../../storage/data/repositories/mock_storage_repository.dart';
 import '../../../storage/domain/entities/storage_unit.dart';
 import '../../../storage/domain/repositories/storage_repository.dart';
 import 'home_state.dart';
 
-// Providers for Dependency Injection
+// Providers delegating to the global Mock / Firestore backend switch.
 final roomRepositoryProvider = Provider<RoomRepository>((ref) {
-  return MockRoomRepository();
+  return ref.watch(appRoomRepositoryProvider);
 });
 
 final storageRepositoryProvider = Provider<StorageRepository>((ref) {
-  return MockStorageRepository();
+  return ref.watch(appStorageRepositoryProvider);
 });
 
 final homeControllerProvider =
     StateNotifierProvider<HomeController, HomeState>((ref) {
   final roomRepo = ref.watch(roomRepositoryProvider);
   final storageRepo = ref.watch(storageRepositoryProvider);
+  final homeId = ref.watch(activeHomeIdProvider);
   return HomeController(
     roomRepository: roomRepo,
     storageRepository: storageRepo,
+    homeId: homeId,
   );
 });
 
@@ -55,7 +55,14 @@ class HomeController extends StateNotifier<HomeState> {
     // Watch rooms
     _roomsSub = _roomRepository.watchRooms(_homeId).listen((rooms) {
       if (rooms.isEmpty) {
-        state = state.copyWith(isLoading: false, rooms: []);
+        _storageSub?.cancel();
+        state = state.copyWith(
+          isLoading: false,
+          rooms: const [],
+          clearSelectedRoom: true,
+          storageUnits: const [],
+          clearSelectedMarker: true,
+        );
         return;
       }
 

@@ -5,7 +5,6 @@ import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../domain/entities/boundary_point.dart';
 import '../../domain/entities/room.dart';
-import '../../domain/entities/room_boundary.dart';
 import '../../domain/repositories/room_repository.dart';
 import '../models/room_model.dart';
 
@@ -132,12 +131,6 @@ class FirestoreRoomRepository implements RoomRepository {
   }) async {
     try {
       final now = DateTime.now();
-      final boundary = RoomBoundary(
-        roomId: roomId,
-        points: points,
-        isComplete: true,
-        capturedAt: now,
-      );
 
       final docRef = _roomsCol(homeId).doc(roomId);
       await docRef.update({

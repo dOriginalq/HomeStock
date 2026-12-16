@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/config/repository_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_constants.dart';
-import '../../../storage/domain/entities/storage_unit.dart';
 import '../../../home/presentation/controllers/home_controller.dart';
 import '../../../storage/presentation/screens/storage_detail_screen.dart';
 
@@ -22,6 +22,7 @@ class AddItemScreen extends ConsumerStatefulWidget {
 class _AddItemScreenState extends ConsumerState<AddItemScreen> {
   final _nameController = TextEditingController();
   final _descController = TextEditingController();
+  final _tagsController = TextEditingController();
   int _quantity = 1;
   String _selectedCategory = 'Books';
   String? _selectedStorageId;
@@ -37,6 +38,7 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
   void dispose() {
     _nameController.dispose();
     _descController.dispose();
+    _tagsController.dispose();
     super.dispose();
   }
 
@@ -58,13 +60,20 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
 
     setState(() => _isSaving = true);
     final itemRepo = ref.read(itemRepositoryProvider);
+    final homeId = ref.read(activeHomeIdProvider);
+    final tags = _tagsController.text
+        .split(',')
+        .map((t) => t.trim())
+        .where((t) => t.isNotEmpty)
+        .toList();
 
     final result = await itemRepo.createItem(
-      homeId: 'home-001',
+      homeId: homeId,
       storageId: _selectedStorageId!,
       name: name,
       quantity: _quantity,
       category: _selectedCategory,
+      tags: tags,
       description: _descController.text.trim().isNotEmpty
           ? _descController.text.trim()
           : null,
@@ -214,6 +223,17 @@ class _AddItemScreenState extends ConsumerState<AddItemScreen> {
                   labelText: 'Description (Optional)',
                   hintText: 'e.g. Canon EOS with 50mm lens',
                   prefixIcon: Icon(Icons.notes_rounded),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+
+              // Tags
+              TextField(
+                controller: _tagsController,
+                decoration: const InputDecoration(
+                  labelText: 'Tags (Optional, comma-separated)',
+                  hintText: 'e.g. travel, important, fragile',
+                  prefixIcon: Icon(Icons.tag_rounded),
                 ),
               ),
               const SizedBox(height: AppSpacing.xl2),

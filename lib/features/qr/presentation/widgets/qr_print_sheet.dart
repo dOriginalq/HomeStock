@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../storage/domain/entities/storage_unit.dart';
 
@@ -34,15 +33,19 @@ class QrPrintCard extends StatelessWidget {
           // HomeStock Header Branding
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.home_outlined, color: Colors.black, size: 20),
               const SizedBox(width: 6),
-              Text(
-                'HomeStock Storage Label',
-                style: AppTypography.labelLarge.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: Colors.black,
-                  letterSpacing: 0.5,
+              Flexible(
+                child: Text(
+                  'HomeStock Storage Label',
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.labelLarge.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: Colors.black,
+                    letterSpacing: 0.5,
+                  ),
                 ),
               ),
             ],

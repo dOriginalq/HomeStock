@@ -14,7 +14,9 @@ class MockRoomRepository implements RoomRepository {
   @override
   Stream<List<Room>> watchRooms(String homeId) async* {
     yield _db.rooms.where((r) => r.homeId == homeId).toList();
-    yield* _db.watchRooms(homeId);
+    yield* _db.watchRooms(homeId).map(
+          (list) => list.where((r) => r.homeId == homeId).toList(),
+        );
   }
 
   @override

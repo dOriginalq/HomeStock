@@ -6,7 +6,7 @@ import '../../../../core/result/result.dart';
 import '../../domain/entities/storage_position.dart';
 import '../../domain/entities/storage_unit.dart';
 import '../../domain/repositories/storage_repository.dart';
-import '../../qr/domain/services/qr_identity.dart';
+import '../../../qr/domain/services/qr_identity.dart';
 import '../models/storage_model.dart';
 
 /// Cloud Firestore implementation of [StorageRepository].

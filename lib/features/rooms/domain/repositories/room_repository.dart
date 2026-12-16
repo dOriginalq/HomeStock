@@ -1,7 +1,6 @@
 import '../../../../core/result/result.dart';
 import '../entities/boundary_point.dart';
 import '../entities/room.dart';
-import '../entities/room_boundary.dart';
 
 /// Contract for Room and Room Boundary operations.
 abstract interface class RoomRepository {

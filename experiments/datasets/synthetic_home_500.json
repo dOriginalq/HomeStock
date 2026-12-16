@@ -1,0 +1,7829 @@
+{
+  "home": {
+    "id": "home-exp-500",
+    "name": "Synthetic 500-Item Benchmark Residence",
+    "rooms_count": 10,
+    "storage_units_count": 50,
+    "items_count": 500
+  },
+  "rooms": [
+    {
+      "id": "room-01",
+      "home_id": "home-exp-500",
+      "name": "Master Bedroom",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.774,
+          "lng": -122.42
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.42
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41989
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.41989
+        }
+      ]
+    },
+    {
+      "id": "room-02",
+      "home_id": "home-exp-500",
+      "name": "Living Room",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.774,
+          "lng": -122.41986
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41986
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41975
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.41975
+        }
+      ]
+    },
+    {
+      "id": "room-03",
+      "home_id": "home-exp-500",
+      "name": "Study / Home Office",
+      "vertices": 6,
+      "boundary": [
+        {
+          "lat": 37.774,
+          "lng": -122.41972
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41972
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41966
+        },
+        {
+          "lat": 37.77405,
+          "lng": -122.41966
+        },
+        {
+          "lat": 37.77405,
+          "lng": -122.41961
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.41961
+        }
+      ]
+    },
+    {
+      "id": "room-04",
+      "home_id": "home-exp-500",
+      "name": "Kitchen",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.774,
+          "lng": -122.41958
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41958
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41947
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.41947
+        }
+      ]
+    },
+    {
+      "id": "room-05",
+      "home_id": "home-exp-500",
+      "name": "Guest Bedroom",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.774,
+          "lng": -122.41944
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41944
+        },
+        {
+          "lat": 37.7741,
+          "lng": -122.41933
+        },
+        {
+          "lat": 37.774,
+          "lng": -122.41933
+        }
+      ]
+    },
+    {
+      "id": "room-06",
+      "home_id": "home-exp-500",
+      "name": "Dining Room",
+      "vertices": 6,
+      "boundary": [
+        {
+          "lat": 37.77412,
+          "lng": -122.42
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.42
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41994
+        },
+        {
+          "lat": 37.77417,
+          "lng": -122.41994
+        },
+        {
+          "lat": 37.77417,
+          "lng": -122.41989
+        },
+        {
+          "lat": 37.77412,
+          "lng": -122.41989
+        }
+      ]
+    },
+    {
+      "id": "room-07",
+      "home_id": "home-exp-500",
+      "name": "Garage / Workshop",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.77412,
+          "lng": -122.41986
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41986
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41975
+        },
+        {
+          "lat": 37.77412,
+          "lng": -122.41975
+        }
+      ]
+    },
+    {
+      "id": "room-08",
+      "home_id": "home-exp-500",
+      "name": "Utility & Laundry",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.77412,
+          "lng": -122.41972
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41972
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41961
+        },
+        {
+          "lat": 37.77412,
+          "lng": -122.41961
+        }
+      ]
+    },
+    {
+      "id": "room-09",
+      "home_id": "home-exp-500",
+      "name": "Kids Bedroom",
+      "vertices": 6,
+      "boundary": [
+        {
+          "lat": 37.77412,
+          "lng": -122.41958
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41958
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41952
+        },
+        {
+          "lat": 37.77417,
+          "lng": -122.41952
+        },
+        {
+          "lat": 37.77417,
+          "lng": -122.41947
+        },
+        {
+          "lat": 37.77412,
+          "lng": -122.41947
+        }
+      ]
+    },
+    {
+      "id": "room-10",
+      "home_id": "home-exp-500",
+      "name": "Hallway & Attic Store",
+      "vertices": 4,
+      "boundary": [
+        {
+          "lat": 37.77412,
+          "lng": -122.41944
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41944
+        },
+        {
+          "lat": 37.77422,
+          "lng": -122.41933
+        },
+        {
+          "lat": 37.77412,
+          "lng": -122.41933
+        }
+      ]
+    }
+  ],
+  "storage_units": [
+    {
+      "id": "st-001",
+      "home_id": "home-exp-500",
+      "room_id": "room-01",
+      "qr_id": "HS-ST-00001",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77402,
+      "lng": -122.41998,
+      "item_count": 10
+    },
+    {
+      "id": "st-002",
+      "home_id": "home-exp-500",
+      "room_id": "room-01",
+      "qr_id": "HS-ST-00002",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774025,
+      "lng": -122.419972,
+      "item_count": 10
+    },
+    {
+      "id": "st-003",
+      "home_id": "home-exp-500",
+      "room_id": "room-01",
+      "qr_id": "HS-ST-00003",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77403,
+      "lng": -122.419964,
+      "item_count": 10
+    },
+    {
+      "id": "st-004",
+      "home_id": "home-exp-500",
+      "room_id": "room-01",
+      "qr_id": "HS-ST-00004",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774035,
+      "lng": -122.419956,
+      "item_count": 10
+    },
+    {
+      "id": "st-005",
+      "home_id": "home-exp-500",
+      "room_id": "room-01",
+      "qr_id": "HS-ST-00005",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77404,
+      "lng": -122.419948,
+      "item_count": 10
+    },
+    {
+      "id": "st-006",
+      "home_id": "home-exp-500",
+      "room_id": "room-02",
+      "qr_id": "HS-ST-00006",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77402,
+      "lng": -122.41984,
+      "item_count": 10
+    },
+    {
+      "id": "st-007",
+      "home_id": "home-exp-500",
+      "room_id": "room-02",
+      "qr_id": "HS-ST-00007",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774025,
+      "lng": -122.419832,
+      "item_count": 10
+    },
+    {
+      "id": "st-008",
+      "home_id": "home-exp-500",
+      "room_id": "room-02",
+      "qr_id": "HS-ST-00008",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77403,
+      "lng": -122.419824,
+      "item_count": 10
+    },
+    {
+      "id": "st-009",
+      "home_id": "home-exp-500",
+      "room_id": "room-02",
+      "qr_id": "HS-ST-00009",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774035,
+      "lng": -122.419816,
+      "item_count": 10
+    },
+    {
+      "id": "st-010",
+      "home_id": "home-exp-500",
+      "room_id": "room-02",
+      "qr_id": "HS-ST-00010",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77404,
+      "lng": -122.419808,
+      "item_count": 10
+    },
+    {
+      "id": "st-011",
+      "home_id": "home-exp-500",
+      "room_id": "room-03",
+      "qr_id": "HS-ST-00011",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77402,
+      "lng": -122.4197,
+      "item_count": 10
+    },
+    {
+      "id": "st-012",
+      "home_id": "home-exp-500",
+      "room_id": "room-03",
+      "qr_id": "HS-ST-00012",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774025,
+      "lng": -122.419692,
+      "item_count": 10
+    },
+    {
+      "id": "st-013",
+      "home_id": "home-exp-500",
+      "room_id": "room-03",
+      "qr_id": "HS-ST-00013",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77403,
+      "lng": -122.419684,
+      "item_count": 10
+    },
+    {
+      "id": "st-014",
+      "home_id": "home-exp-500",
+      "room_id": "room-03",
+      "qr_id": "HS-ST-00014",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774035,
+      "lng": -122.419676,
+      "item_count": 10
+    },
+    {
+      "id": "st-015",
+      "home_id": "home-exp-500",
+      "room_id": "room-03",
+      "qr_id": "HS-ST-00015",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77404,
+      "lng": -122.419668,
+      "item_count": 10
+    },
+    {
+      "id": "st-016",
+      "home_id": "home-exp-500",
+      "room_id": "room-04",
+      "qr_id": "HS-ST-00016",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77402,
+      "lng": -122.41956,
+      "item_count": 10
+    },
+    {
+      "id": "st-017",
+      "home_id": "home-exp-500",
+      "room_id": "room-04",
+      "qr_id": "HS-ST-00017",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774025,
+      "lng": -122.419552,
+      "item_count": 10
+    },
+    {
+      "id": "st-018",
+      "home_id": "home-exp-500",
+      "room_id": "room-04",
+      "qr_id": "HS-ST-00018",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77403,
+      "lng": -122.419544,
+      "item_count": 10
+    },
+    {
+      "id": "st-019",
+      "home_id": "home-exp-500",
+      "room_id": "room-04",
+      "qr_id": "HS-ST-00019",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774035,
+      "lng": -122.419536,
+      "item_count": 10
+    },
+    {
+      "id": "st-020",
+      "home_id": "home-exp-500",
+      "room_id": "room-04",
+      "qr_id": "HS-ST-00020",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77404,
+      "lng": -122.419528,
+      "item_count": 10
+    },
+    {
+      "id": "st-021",
+      "home_id": "home-exp-500",
+      "room_id": "room-05",
+      "qr_id": "HS-ST-00021",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77402,
+      "lng": -122.41942,
+      "item_count": 10
+    },
+    {
+      "id": "st-022",
+      "home_id": "home-exp-500",
+      "room_id": "room-05",
+      "qr_id": "HS-ST-00022",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774025,
+      "lng": -122.419412,
+      "item_count": 10
+    },
+    {
+      "id": "st-023",
+      "home_id": "home-exp-500",
+      "room_id": "room-05",
+      "qr_id": "HS-ST-00023",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77403,
+      "lng": -122.419404,
+      "item_count": 10
+    },
+    {
+      "id": "st-024",
+      "home_id": "home-exp-500",
+      "room_id": "room-05",
+      "qr_id": "HS-ST-00024",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774035,
+      "lng": -122.419396,
+      "item_count": 10
+    },
+    {
+      "id": "st-025",
+      "home_id": "home-exp-500",
+      "room_id": "room-05",
+      "qr_id": "HS-ST-00025",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77404,
+      "lng": -122.419388,
+      "item_count": 10
+    },
+    {
+      "id": "st-026",
+      "home_id": "home-exp-500",
+      "room_id": "room-06",
+      "qr_id": "HS-ST-00026",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77414,
+      "lng": -122.41998,
+      "item_count": 10
+    },
+    {
+      "id": "st-027",
+      "home_id": "home-exp-500",
+      "room_id": "room-06",
+      "qr_id": "HS-ST-00027",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774145,
+      "lng": -122.419972,
+      "item_count": 10
+    },
+    {
+      "id": "st-028",
+      "home_id": "home-exp-500",
+      "room_id": "room-06",
+      "qr_id": "HS-ST-00028",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77415,
+      "lng": -122.419964,
+      "item_count": 10
+    },
+    {
+      "id": "st-029",
+      "home_id": "home-exp-500",
+      "room_id": "room-06",
+      "qr_id": "HS-ST-00029",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774155,
+      "lng": -122.419956,
+      "item_count": 10
+    },
+    {
+      "id": "st-030",
+      "home_id": "home-exp-500",
+      "room_id": "room-06",
+      "qr_id": "HS-ST-00030",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77416,
+      "lng": -122.419948,
+      "item_count": 10
+    },
+    {
+      "id": "st-031",
+      "home_id": "home-exp-500",
+      "room_id": "room-07",
+      "qr_id": "HS-ST-00031",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77414,
+      "lng": -122.41984,
+      "item_count": 10
+    },
+    {
+      "id": "st-032",
+      "home_id": "home-exp-500",
+      "room_id": "room-07",
+      "qr_id": "HS-ST-00032",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774145,
+      "lng": -122.419832,
+      "item_count": 10
+    },
+    {
+      "id": "st-033",
+      "home_id": "home-exp-500",
+      "room_id": "room-07",
+      "qr_id": "HS-ST-00033",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77415,
+      "lng": -122.419824,
+      "item_count": 10
+    },
+    {
+      "id": "st-034",
+      "home_id": "home-exp-500",
+      "room_id": "room-07",
+      "qr_id": "HS-ST-00034",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774155,
+      "lng": -122.419816,
+      "item_count": 10
+    },
+    {
+      "id": "st-035",
+      "home_id": "home-exp-500",
+      "room_id": "room-07",
+      "qr_id": "HS-ST-00035",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77416,
+      "lng": -122.419808,
+      "item_count": 10
+    },
+    {
+      "id": "st-036",
+      "home_id": "home-exp-500",
+      "room_id": "room-08",
+      "qr_id": "HS-ST-00036",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77414,
+      "lng": -122.4197,
+      "item_count": 10
+    },
+    {
+      "id": "st-037",
+      "home_id": "home-exp-500",
+      "room_id": "room-08",
+      "qr_id": "HS-ST-00037",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774145,
+      "lng": -122.419692,
+      "item_count": 10
+    },
+    {
+      "id": "st-038",
+      "home_id": "home-exp-500",
+      "room_id": "room-08",
+      "qr_id": "HS-ST-00038",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77415,
+      "lng": -122.419684,
+      "item_count": 10
+    },
+    {
+      "id": "st-039",
+      "home_id": "home-exp-500",
+      "room_id": "room-08",
+      "qr_id": "HS-ST-00039",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774155,
+      "lng": -122.419676,
+      "item_count": 10
+    },
+    {
+      "id": "st-040",
+      "home_id": "home-exp-500",
+      "room_id": "room-08",
+      "qr_id": "HS-ST-00040",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77416,
+      "lng": -122.419668,
+      "item_count": 10
+    },
+    {
+      "id": "st-041",
+      "home_id": "home-exp-500",
+      "room_id": "room-09",
+      "qr_id": "HS-ST-00041",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77414,
+      "lng": -122.41956,
+      "item_count": 10
+    },
+    {
+      "id": "st-042",
+      "home_id": "home-exp-500",
+      "room_id": "room-09",
+      "qr_id": "HS-ST-00042",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774145,
+      "lng": -122.419552,
+      "item_count": 10
+    },
+    {
+      "id": "st-043",
+      "home_id": "home-exp-500",
+      "room_id": "room-09",
+      "qr_id": "HS-ST-00043",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77415,
+      "lng": -122.419544,
+      "item_count": 10
+    },
+    {
+      "id": "st-044",
+      "home_id": "home-exp-500",
+      "room_id": "room-09",
+      "qr_id": "HS-ST-00044",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774155,
+      "lng": -122.419536,
+      "item_count": 10
+    },
+    {
+      "id": "st-045",
+      "home_id": "home-exp-500",
+      "room_id": "room-09",
+      "qr_id": "HS-ST-00045",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77416,
+      "lng": -122.419528,
+      "item_count": 10
+    },
+    {
+      "id": "st-046",
+      "home_id": "home-exp-500",
+      "room_id": "room-10",
+      "qr_id": "HS-ST-00046",
+      "name": "Shelf A",
+      "type": "Shelf",
+      "lat": 37.77414,
+      "lng": -122.41942,
+      "item_count": 10
+    },
+    {
+      "id": "st-047",
+      "home_id": "home-exp-500",
+      "room_id": "room-10",
+      "qr_id": "HS-ST-00047",
+      "name": "Drawer B",
+      "type": "Drawer",
+      "lat": 37.774145,
+      "lng": -122.419412,
+      "item_count": 10
+    },
+    {
+      "id": "st-048",
+      "home_id": "home-exp-500",
+      "room_id": "room-10",
+      "qr_id": "HS-ST-00048",
+      "name": "Wardrobe C",
+      "type": "Wardrobe",
+      "lat": 37.77415,
+      "lng": -122.419404,
+      "item_count": 10
+    },
+    {
+      "id": "st-049",
+      "home_id": "home-exp-500",
+      "room_id": "room-10",
+      "qr_id": "HS-ST-00049",
+      "name": "Cabinet D",
+      "type": "Cabinet",
+      "lat": 37.774155,
+      "lng": -122.419396,
+      "item_count": 10
+    },
+    {
+      "id": "st-050",
+      "home_id": "home-exp-500",
+      "room_id": "room-10",
+      "qr_id": "HS-ST-00050",
+      "name": "Box E",
+      "type": "Box",
+      "lat": 37.77416,
+      "lng": -122.419388,
+      "item_count": 10
+    }
+  ],
+  "items": [
+    {
+      "id": "item-0001",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Property Deed #1",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "documents",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0002",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "USB-C GaN Charger #2",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "electronics",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0003",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Wool Sweater #3",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "clothing",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0004",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Multimeter #4",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "tools",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0005",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Espresso Grinder #5",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "kitchen",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0006",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Extension Surge Strip #6",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "household",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0007",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Cycling Helmet #7",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "sports",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0008",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Bandage Assortment #8",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "medicine",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0009",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Board Game Box #9",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "other",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0010",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-001",
+      "name": "Data Structures Book #10",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Shelf A",
+      "tags": [
+        "books",
+        "master",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0011",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "HDMI 2.1 Cable #11",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "electronics",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0012",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Running Jacket #12",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "clothing",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0013",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Socket Wrench Kit #13",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "tools",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0014",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Digital Scale #14",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "kitchen",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0015",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "LED Desk Lamp #15",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "household",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0016",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Yoga Mat #16",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "sports",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0017",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Pulse Oximeter #17",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "medicine",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0018",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Camping Lantern #18",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "other",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0019",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Reference Manual #19",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "books",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0020",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-002",
+      "name": "Passport Folder #20",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Drawer B",
+      "tags": [
+        "documents",
+        "master",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0021",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Denim Jeans #21",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "clothing",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0022",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Laser Tape Measure #22",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "tools",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0023",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Vacuum Sealer #23",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0024",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Smart Plug #24",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "household",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0025",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Badminton Racket #25",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "sports",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0026",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Digital Thermometer #26",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "medicine",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0027",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Gift Wrap Roll #27",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "other",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0028",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Novel Edition #28",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "books",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0029",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Insurance Policy #29",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "documents",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0030",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-003",
+      "name": "Digital SLR Camera #30",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Wardrobe C",
+      "tags": [
+        "electronics",
+        "master",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0031",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Precision Screwdriver Set #31",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "tools",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0032",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Chef Knife Set #32",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "kitchen",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0033",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Battery Organizer #33",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "household",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0034",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Hydration Flask #34",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "sports",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0035",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "First Aid Kit #35",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "medicine",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0036",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Luggage Lock #36",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "other",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0037",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Grid Notebook #37",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "books",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0038",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Warranty Booklet #38",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "documents",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0039",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "External SSD #39",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "electronics",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0040",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-004",
+      "name": "Winter Coat #40",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Cabinet D",
+      "tags": [
+        "clothing",
+        "master",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0041",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Cast Iron Skillet #41",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "kitchen",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0042",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Microfiber Pack #42",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "household",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0043",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Resistance Bands #43",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "sports",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0044",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Antiseptic Pack #44",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "medicine",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0045",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Travel Adapter #45",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "other",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0046",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Algorithms Textbook #46",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "books",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0047",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Tax Return File #47",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "documents",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0048",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Wireless Earbuds #48",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "electronics",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0049",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Formal Blazer #49",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "clothing",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0050",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-005",
+      "name": "Cordless Drill #50",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Master Bedroom, Box E",
+      "tags": [
+        "tools",
+        "master",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0051",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Extension Surge Strip #51",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "household",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0052",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Cycling Helmet #52",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "sports",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0053",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Bandage Assortment #53",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "medicine",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0054",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Board Game Box #54",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "other",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0055",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Data Structures Book #55",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "books",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0056",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Property Deed #56",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "documents",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0057",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "USB-C GaN Charger #57",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "electronics",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0058",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Wool Sweater #58",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "clothing",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0059",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Multimeter #59",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "tools",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0060",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-006",
+      "name": "Espresso Grinder #60",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Living Room, Shelf A",
+      "tags": [
+        "kitchen",
+        "living",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0061",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Yoga Mat #61",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "sports",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0062",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Pulse Oximeter #62",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "medicine",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0063",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Camping Lantern #63",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "other",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0064",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Reference Manual #64",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "books",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0065",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Passport Folder #65",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "documents",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0066",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "HDMI 2.1 Cable #66",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "electronics",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0067",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Running Jacket #67",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "clothing",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0068",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Socket Wrench Kit #68",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "tools",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0069",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "Digital Scale #69",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "kitchen",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0070",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-007",
+      "name": "LED Desk Lamp #70",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Living Room, Drawer B",
+      "tags": [
+        "household",
+        "living",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0071",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Digital Thermometer #71",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "medicine",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0072",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Gift Wrap Roll #72",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "other",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0073",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Novel Edition #73",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "books",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0074",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Insurance Policy #74",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "documents",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0075",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Digital SLR Camera #75",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "electronics",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0076",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Denim Jeans #76",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "clothing",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0077",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Laser Tape Measure #77",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "tools",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0078",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Vacuum Sealer #78",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0079",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Smart Plug #79",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "household",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0080",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-008",
+      "name": "Badminton Racket #80",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Living Room, Wardrobe C",
+      "tags": [
+        "sports",
+        "living",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0081",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Luggage Lock #81",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "other",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0082",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Grid Notebook #82",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "books",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0083",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Warranty Booklet #83",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "documents",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0084",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "External SSD #84",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "electronics",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0085",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Winter Coat #85",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "clothing",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0086",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Precision Screwdriver Set #86",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "tools",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0087",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Chef Knife Set #87",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "kitchen",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0088",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Battery Organizer #88",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "household",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0089",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "Hydration Flask #89",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "sports",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0090",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-009",
+      "name": "First Aid Kit #90",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Living Room, Cabinet D",
+      "tags": [
+        "medicine",
+        "living",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0091",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Algorithms Textbook #91",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "books",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0092",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Tax Return File #92",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "documents",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0093",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Wireless Earbuds #93",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "electronics",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0094",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Formal Blazer #94",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "clothing",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0095",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Cordless Drill #95",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "tools",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0096",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Cast Iron Skillet #96",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "kitchen",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0097",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Microfiber Pack #97",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "household",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0098",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Resistance Bands #98",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "sports",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0099",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Antiseptic Pack #99",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "medicine",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0100",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-010",
+      "name": "Travel Adapter #100",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Living Room, Box E",
+      "tags": [
+        "other",
+        "living",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0101",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Property Deed #101",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "documents",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0102",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "USB-C GaN Charger #102",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "electronics",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0103",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Wool Sweater #103",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "clothing",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0104",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Multimeter #104",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "tools",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0105",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Espresso Grinder #105",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "kitchen",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0106",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Extension Surge Strip #106",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "household",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0107",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Cycling Helmet #107",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "sports",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0108",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Bandage Assortment #108",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "medicine",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0109",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Board Game Box #109",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "other",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0110",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-011",
+      "name": "Data Structures Book #110",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Shelf A",
+      "tags": [
+        "books",
+        "study",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0111",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "HDMI 2.1 Cable #111",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "electronics",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0112",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Running Jacket #112",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "clothing",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0113",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Socket Wrench Kit #113",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "tools",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0114",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Digital Scale #114",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "kitchen",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0115",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "LED Desk Lamp #115",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "household",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0116",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Yoga Mat #116",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "sports",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0117",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Pulse Oximeter #117",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "medicine",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0118",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Camping Lantern #118",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "other",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0119",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Reference Manual #119",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "books",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0120",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-012",
+      "name": "Passport Folder #120",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Drawer B",
+      "tags": [
+        "documents",
+        "study",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0121",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Denim Jeans #121",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "clothing",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0122",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Laser Tape Measure #122",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "tools",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0123",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Vacuum Sealer #123",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0124",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Smart Plug #124",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "household",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0125",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Badminton Racket #125",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "sports",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0126",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Digital Thermometer #126",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "medicine",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0127",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Gift Wrap Roll #127",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "other",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0128",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Novel Edition #128",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "books",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0129",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Insurance Policy #129",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "documents",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0130",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-013",
+      "name": "Digital SLR Camera #130",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Wardrobe C",
+      "tags": [
+        "electronics",
+        "study",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0131",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Precision Screwdriver Set #131",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "tools",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0132",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Chef Knife Set #132",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "kitchen",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0133",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Battery Organizer #133",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "household",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0134",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Hydration Flask #134",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "sports",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0135",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "First Aid Kit #135",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "medicine",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0136",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Luggage Lock #136",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "other",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0137",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Grid Notebook #137",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "books",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0138",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Warranty Booklet #138",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "documents",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0139",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "External SSD #139",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "electronics",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0140",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-014",
+      "name": "Winter Coat #140",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Cabinet D",
+      "tags": [
+        "clothing",
+        "study",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0141",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Cast Iron Skillet #141",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "kitchen",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0142",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Microfiber Pack #142",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "household",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0143",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Resistance Bands #143",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "sports",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0144",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Antiseptic Pack #144",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "medicine",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0145",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Travel Adapter #145",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "other",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0146",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Algorithms Textbook #146",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "books",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0147",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Tax Return File #147",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "documents",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0148",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Wireless Earbuds #148",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "electronics",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0149",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Formal Blazer #149",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "clothing",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0150",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-015",
+      "name": "Cordless Drill #150",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Study / Home Office, Box E",
+      "tags": [
+        "tools",
+        "study",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0151",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Extension Surge Strip #151",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "household",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0152",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Cycling Helmet #152",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "sports",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0153",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Bandage Assortment #153",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "medicine",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0154",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Board Game Box #154",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "other",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0155",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Data Structures Book #155",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "books",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0156",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Property Deed #156",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "documents",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0157",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "USB-C GaN Charger #157",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "electronics",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0158",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Wool Sweater #158",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "clothing",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0159",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Multimeter #159",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "tools",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0160",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-016",
+      "name": "Espresso Grinder #160",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Shelf A",
+      "tags": [
+        "kitchen",
+        "kitchen",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0161",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Yoga Mat #161",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "sports",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0162",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Pulse Oximeter #162",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "medicine",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0163",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Camping Lantern #163",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "other",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0164",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Reference Manual #164",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "books",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0165",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Passport Folder #165",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "documents",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0166",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "HDMI 2.1 Cable #166",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "electronics",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0167",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Running Jacket #167",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "clothing",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0168",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Socket Wrench Kit #168",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "tools",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0169",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "Digital Scale #169",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "kitchen",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0170",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-017",
+      "name": "LED Desk Lamp #170",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Drawer B",
+      "tags": [
+        "household",
+        "kitchen",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0171",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Digital Thermometer #171",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "medicine",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0172",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Gift Wrap Roll #172",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "other",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0173",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Novel Edition #173",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "books",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0174",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Insurance Policy #174",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "documents",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0175",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Digital SLR Camera #175",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "electronics",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0176",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Denim Jeans #176",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "clothing",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0177",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Laser Tape Measure #177",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "tools",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0178",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Vacuum Sealer #178",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0179",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Smart Plug #179",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "household",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0180",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-018",
+      "name": "Badminton Racket #180",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Wardrobe C",
+      "tags": [
+        "sports",
+        "kitchen",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0181",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Luggage Lock #181",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "other",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0182",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Grid Notebook #182",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "books",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0183",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Warranty Booklet #183",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "documents",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0184",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "External SSD #184",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "electronics",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0185",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Winter Coat #185",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "clothing",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0186",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Precision Screwdriver Set #186",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "tools",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0187",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Chef Knife Set #187",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "kitchen",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0188",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Battery Organizer #188",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "household",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0189",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "Hydration Flask #189",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "sports",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0190",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-019",
+      "name": "First Aid Kit #190",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Cabinet D",
+      "tags": [
+        "medicine",
+        "kitchen",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0191",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Algorithms Textbook #191",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "books",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0192",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Tax Return File #192",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "documents",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0193",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Wireless Earbuds #193",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "electronics",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0194",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Formal Blazer #194",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "clothing",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0195",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Cordless Drill #195",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "tools",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0196",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Cast Iron Skillet #196",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "kitchen",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0197",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Microfiber Pack #197",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "household",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0198",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Resistance Bands #198",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "sports",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0199",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Antiseptic Pack #199",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "medicine",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0200",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-020",
+      "name": "Travel Adapter #200",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Kitchen, Box E",
+      "tags": [
+        "other",
+        "kitchen",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0201",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Property Deed #201",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "documents",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0202",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "USB-C GaN Charger #202",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "electronics",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0203",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Wool Sweater #203",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "clothing",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0204",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Multimeter #204",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "tools",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0205",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Espresso Grinder #205",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "kitchen",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0206",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Extension Surge Strip #206",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "household",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0207",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Cycling Helmet #207",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "sports",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0208",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Bandage Assortment #208",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "medicine",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0209",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Board Game Box #209",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "other",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0210",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-021",
+      "name": "Data Structures Book #210",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Shelf A",
+      "tags": [
+        "books",
+        "guest",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0211",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "HDMI 2.1 Cable #211",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "electronics",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0212",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Running Jacket #212",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "clothing",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0213",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Socket Wrench Kit #213",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "tools",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0214",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Digital Scale #214",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "kitchen",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0215",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "LED Desk Lamp #215",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "household",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0216",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Yoga Mat #216",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "sports",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0217",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Pulse Oximeter #217",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "medicine",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0218",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Camping Lantern #218",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "other",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0219",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Reference Manual #219",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "books",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0220",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-022",
+      "name": "Passport Folder #220",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Drawer B",
+      "tags": [
+        "documents",
+        "guest",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0221",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Denim Jeans #221",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "clothing",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0222",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Laser Tape Measure #222",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "tools",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0223",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Vacuum Sealer #223",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0224",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Smart Plug #224",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "household",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0225",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Badminton Racket #225",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "sports",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0226",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Digital Thermometer #226",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "medicine",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0227",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Gift Wrap Roll #227",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "other",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0228",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Novel Edition #228",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "books",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0229",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Insurance Policy #229",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "documents",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0230",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-023",
+      "name": "Digital SLR Camera #230",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Wardrobe C",
+      "tags": [
+        "electronics",
+        "guest",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0231",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Precision Screwdriver Set #231",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "tools",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0232",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Chef Knife Set #232",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "kitchen",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0233",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Battery Organizer #233",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "household",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0234",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Hydration Flask #234",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "sports",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0235",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "First Aid Kit #235",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "medicine",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0236",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Luggage Lock #236",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "other",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0237",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Grid Notebook #237",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "books",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0238",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Warranty Booklet #238",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "documents",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0239",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "External SSD #239",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "electronics",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0240",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-024",
+      "name": "Winter Coat #240",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Cabinet D",
+      "tags": [
+        "clothing",
+        "guest",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0241",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Cast Iron Skillet #241",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "kitchen",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0242",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Microfiber Pack #242",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "household",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0243",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Resistance Bands #243",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "sports",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0244",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Antiseptic Pack #244",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "medicine",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0245",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Travel Adapter #245",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "other",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0246",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Algorithms Textbook #246",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "books",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0247",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Tax Return File #247",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "documents",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0248",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Wireless Earbuds #248",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "electronics",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0249",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Formal Blazer #249",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "clothing",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0250",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-025",
+      "name": "Cordless Drill #250",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Guest Bedroom, Box E",
+      "tags": [
+        "tools",
+        "guest",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0251",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Extension Surge Strip #251",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "household",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0252",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Cycling Helmet #252",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "sports",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0253",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Bandage Assortment #253",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "medicine",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0254",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Board Game Box #254",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "other",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0255",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Data Structures Book #255",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "books",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0256",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Property Deed #256",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "documents",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0257",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "USB-C GaN Charger #257",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "electronics",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0258",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Wool Sweater #258",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "clothing",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0259",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Multimeter #259",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "tools",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0260",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-026",
+      "name": "Espresso Grinder #260",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Shelf A",
+      "tags": [
+        "kitchen",
+        "dining",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0261",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Yoga Mat #261",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "sports",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0262",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Pulse Oximeter #262",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "medicine",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0263",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Camping Lantern #263",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "other",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0264",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Reference Manual #264",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "books",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0265",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Passport Folder #265",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "documents",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0266",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "HDMI 2.1 Cable #266",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "electronics",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0267",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Running Jacket #267",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "clothing",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0268",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Socket Wrench Kit #268",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "tools",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0269",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "Digital Scale #269",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "kitchen",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0270",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-027",
+      "name": "LED Desk Lamp #270",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Drawer B",
+      "tags": [
+        "household",
+        "dining",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0271",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Digital Thermometer #271",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "medicine",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0272",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Gift Wrap Roll #272",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "other",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0273",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Novel Edition #273",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "books",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0274",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Insurance Policy #274",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "documents",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0275",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Digital SLR Camera #275",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "electronics",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0276",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Denim Jeans #276",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "clothing",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0277",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Laser Tape Measure #277",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "tools",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0278",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Vacuum Sealer #278",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0279",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Smart Plug #279",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "household",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0280",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-028",
+      "name": "Badminton Racket #280",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Wardrobe C",
+      "tags": [
+        "sports",
+        "dining",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0281",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Luggage Lock #281",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "other",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0282",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Grid Notebook #282",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "books",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0283",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Warranty Booklet #283",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "documents",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0284",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "External SSD #284",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "electronics",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0285",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Winter Coat #285",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "clothing",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0286",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Precision Screwdriver Set #286",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "tools",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0287",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Chef Knife Set #287",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "kitchen",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0288",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Battery Organizer #288",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "household",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0289",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "Hydration Flask #289",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "sports",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0290",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-029",
+      "name": "First Aid Kit #290",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Cabinet D",
+      "tags": [
+        "medicine",
+        "dining",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0291",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Algorithms Textbook #291",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "books",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0292",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Tax Return File #292",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "documents",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0293",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Wireless Earbuds #293",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "electronics",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0294",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Formal Blazer #294",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "clothing",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0295",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Cordless Drill #295",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "tools",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0296",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Cast Iron Skillet #296",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "kitchen",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0297",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Microfiber Pack #297",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "household",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0298",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Resistance Bands #298",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "sports",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0299",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Antiseptic Pack #299",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "medicine",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0300",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-030",
+      "name": "Travel Adapter #300",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Dining Room, Box E",
+      "tags": [
+        "other",
+        "dining",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0301",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Property Deed #301",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "documents",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0302",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "USB-C GaN Charger #302",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "electronics",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0303",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Wool Sweater #303",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "clothing",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0304",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Multimeter #304",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "tools",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0305",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Espresso Grinder #305",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "kitchen",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0306",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Extension Surge Strip #306",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "household",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0307",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Cycling Helmet #307",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "sports",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0308",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Bandage Assortment #308",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "medicine",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0309",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Board Game Box #309",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "other",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0310",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-031",
+      "name": "Data Structures Book #310",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Shelf A",
+      "tags": [
+        "books",
+        "garage",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0311",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "HDMI 2.1 Cable #311",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "electronics",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0312",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Running Jacket #312",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "clothing",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0313",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Socket Wrench Kit #313",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "tools",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0314",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Digital Scale #314",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "kitchen",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0315",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "LED Desk Lamp #315",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "household",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0316",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Yoga Mat #316",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "sports",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0317",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Pulse Oximeter #317",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "medicine",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0318",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Camping Lantern #318",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "other",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0319",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Reference Manual #319",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "books",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0320",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-032",
+      "name": "Passport Folder #320",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Drawer B",
+      "tags": [
+        "documents",
+        "garage",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0321",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Denim Jeans #321",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "clothing",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0322",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Laser Tape Measure #322",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "tools",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0323",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Vacuum Sealer #323",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0324",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Smart Plug #324",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "household",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0325",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Badminton Racket #325",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "sports",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0326",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Digital Thermometer #326",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "medicine",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0327",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Gift Wrap Roll #327",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "other",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0328",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Novel Edition #328",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "books",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0329",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Insurance Policy #329",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "documents",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0330",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-033",
+      "name": "Digital SLR Camera #330",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Wardrobe C",
+      "tags": [
+        "electronics",
+        "garage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0331",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Precision Screwdriver Set #331",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "tools",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0332",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Chef Knife Set #332",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "kitchen",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0333",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Battery Organizer #333",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "household",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0334",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Hydration Flask #334",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "sports",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0335",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "First Aid Kit #335",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "medicine",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0336",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Luggage Lock #336",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "other",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0337",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Grid Notebook #337",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "books",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0338",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Warranty Booklet #338",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "documents",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0339",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "External SSD #339",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "electronics",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0340",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-034",
+      "name": "Winter Coat #340",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Cabinet D",
+      "tags": [
+        "clothing",
+        "garage",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0341",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Cast Iron Skillet #341",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "kitchen",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0342",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Microfiber Pack #342",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "household",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0343",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Resistance Bands #343",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "sports",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0344",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Antiseptic Pack #344",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "medicine",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0345",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Travel Adapter #345",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "other",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0346",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Algorithms Textbook #346",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "books",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0347",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Tax Return File #347",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "documents",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0348",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Wireless Earbuds #348",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "electronics",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0349",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Formal Blazer #349",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "clothing",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0350",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-035",
+      "name": "Cordless Drill #350",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Garage / Workshop, Box E",
+      "tags": [
+        "tools",
+        "garage",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0351",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Extension Surge Strip #351",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "household",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0352",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Cycling Helmet #352",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "sports",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0353",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Bandage Assortment #353",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "medicine",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0354",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Board Game Box #354",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "other",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0355",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Data Structures Book #355",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "books",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0356",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Property Deed #356",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "documents",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0357",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "USB-C GaN Charger #357",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "electronics",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0358",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Wool Sweater #358",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "clothing",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0359",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Multimeter #359",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "tools",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0360",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-036",
+      "name": "Espresso Grinder #360",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Shelf A",
+      "tags": [
+        "kitchen",
+        "utility",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0361",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Yoga Mat #361",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "sports",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0362",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Pulse Oximeter #362",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "medicine",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0363",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Camping Lantern #363",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "other",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0364",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Reference Manual #364",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "books",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0365",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Passport Folder #365",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "documents",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0366",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "HDMI 2.1 Cable #366",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "electronics",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0367",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Running Jacket #367",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "clothing",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0368",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Socket Wrench Kit #368",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "tools",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0369",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "Digital Scale #369",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "kitchen",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0370",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-037",
+      "name": "LED Desk Lamp #370",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Drawer B",
+      "tags": [
+        "household",
+        "utility",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0371",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Digital Thermometer #371",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "medicine",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0372",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Gift Wrap Roll #372",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "other",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0373",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Novel Edition #373",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "books",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0374",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Insurance Policy #374",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "documents",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0375",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Digital SLR Camera #375",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "electronics",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0376",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Denim Jeans #376",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "clothing",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0377",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Laser Tape Measure #377",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "tools",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0378",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Vacuum Sealer #378",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0379",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Smart Plug #379",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "household",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0380",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-038",
+      "name": "Badminton Racket #380",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Wardrobe C",
+      "tags": [
+        "sports",
+        "utility",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0381",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Luggage Lock #381",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "other",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0382",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Grid Notebook #382",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "books",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0383",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Warranty Booklet #383",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "documents",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0384",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "External SSD #384",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "electronics",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0385",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Winter Coat #385",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "clothing",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0386",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Precision Screwdriver Set #386",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "tools",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0387",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Chef Knife Set #387",
+      "category": "Kitchen",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "kitchen",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0388",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Battery Organizer #388",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "household",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0389",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "Hydration Flask #389",
+      "category": "Sports",
+      "quantity": 1,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "sports",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0390",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-039",
+      "name": "First Aid Kit #390",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Cabinet D",
+      "tags": [
+        "medicine",
+        "utility",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0391",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Algorithms Textbook #391",
+      "category": "Books",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "books",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0392",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Tax Return File #392",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "documents",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0393",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Wireless Earbuds #393",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "electronics",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0394",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Formal Blazer #394",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "clothing",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0395",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Cordless Drill #395",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "tools",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0396",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Cast Iron Skillet #396",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "kitchen",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0397",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Microfiber Pack #397",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "household",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0398",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Resistance Bands #398",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "sports",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0399",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Antiseptic Pack #399",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "medicine",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0400",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-040",
+      "name": "Travel Adapter #400",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Utility & Laundry, Box E",
+      "tags": [
+        "other",
+        "utility",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0401",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Property Deed #401",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "documents",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0402",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "USB-C GaN Charger #402",
+      "category": "Electronics",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "electronics",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0403",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Wool Sweater #403",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "clothing",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0404",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Multimeter #404",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "tools",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0405",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Espresso Grinder #405",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "kitchen",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0406",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Extension Surge Strip #406",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "household",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0407",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Cycling Helmet #407",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "sports",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0408",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Bandage Assortment #408",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "medicine",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0409",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Board Game Box #409",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "other",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0410",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-041",
+      "name": "Data Structures Book #410",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Shelf A",
+      "tags": [
+        "books",
+        "kids",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0411",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "HDMI 2.1 Cable #411",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "electronics",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0412",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Running Jacket #412",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "clothing",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0413",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Socket Wrench Kit #413",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "tools",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0414",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Digital Scale #414",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "kitchen",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0415",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "LED Desk Lamp #415",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "household",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0416",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Yoga Mat #416",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "sports",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0417",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Pulse Oximeter #417",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "medicine",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0418",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Camping Lantern #418",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "other",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0419",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Reference Manual #419",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "books",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0420",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-042",
+      "name": "Passport Folder #420",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Drawer B",
+      "tags": [
+        "documents",
+        "kids",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0421",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Denim Jeans #421",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "clothing",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0422",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Laser Tape Measure #422",
+      "category": "Tools",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "tools",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0423",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Vacuum Sealer #423",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0424",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Smart Plug #424",
+      "category": "Household",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "household",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0425",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Badminton Racket #425",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "sports",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0426",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Digital Thermometer #426",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "medicine",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0427",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Gift Wrap Roll #427",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "other",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0428",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Novel Edition #428",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "books",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0429",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Insurance Policy #429",
+      "category": "Documents",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "documents",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0430",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-043",
+      "name": "Digital SLR Camera #430",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Wardrobe C",
+      "tags": [
+        "electronics",
+        "kids",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0431",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Precision Screwdriver Set #431",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "tools",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0432",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Chef Knife Set #432",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "kitchen",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0433",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Battery Organizer #433",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "household",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0434",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Hydration Flask #434",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "sports",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0435",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "First Aid Kit #435",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "medicine",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0436",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Luggage Lock #436",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "other",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0437",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Grid Notebook #437",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "books",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0438",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Warranty Booklet #438",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "documents",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0439",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "External SSD #439",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "electronics",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0440",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-044",
+      "name": "Winter Coat #440",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Cabinet D",
+      "tags": [
+        "clothing",
+        "kids",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0441",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Cast Iron Skillet #441",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "kitchen",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0442",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Microfiber Pack #442",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "household",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0443",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Resistance Bands #443",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "sports",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0444",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Antiseptic Pack #444",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "medicine",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0445",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Travel Adapter #445",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "other",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0446",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Algorithms Textbook #446",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "books",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0447",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Tax Return File #447",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "documents",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0448",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Wireless Earbuds #448",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "electronics",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0449",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Formal Blazer #449",
+      "category": "Clothing",
+      "quantity": 1,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "clothing",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0450",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-045",
+      "name": "Cordless Drill #450",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Kids Bedroom, Box E",
+      "tags": [
+        "tools",
+        "kids",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0451",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Extension Surge Strip #451",
+      "category": "Household",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "household",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0452",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Cycling Helmet #452",
+      "category": "Sports",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "sports",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0453",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Bandage Assortment #453",
+      "category": "Medicine",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "medicine",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0454",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Board Game Box #454",
+      "category": "Other",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "other",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0455",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Data Structures Book #455",
+      "category": "Books",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "books",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0456",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Property Deed #456",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "documents",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0457",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "USB-C GaN Charger #457",
+      "category": "Electronics",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "electronics",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0458",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Wool Sweater #458",
+      "category": "Clothing",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "clothing",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0459",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Multimeter #459",
+      "category": "Tools",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "tools",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0460",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-046",
+      "name": "Espresso Grinder #460",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Shelf A",
+      "tags": [
+        "kitchen",
+        "hallway",
+        "shelf"
+      ]
+    },
+    {
+      "id": "item-0461",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Yoga Mat #461",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "sports",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0462",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Pulse Oximeter #462",
+      "category": "Medicine",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "medicine",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0463",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Camping Lantern #463",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "other",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0464",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Reference Manual #464",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "books",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0465",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Passport Folder #465",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "documents",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0466",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "HDMI 2.1 Cable #466",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "electronics",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0467",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Running Jacket #467",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "clothing",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0468",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Socket Wrench Kit #468",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "tools",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0469",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "Digital Scale #469",
+      "category": "Kitchen",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "kitchen",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0470",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-047",
+      "name": "LED Desk Lamp #470",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Drawer B",
+      "tags": [
+        "household",
+        "hallway",
+        "drawer"
+      ]
+    },
+    {
+      "id": "item-0471",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Digital Thermometer #471",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "medicine",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0472",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Gift Wrap Roll #472",
+      "category": "Other",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "other",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0473",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Novel Edition #473",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "books",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0474",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Insurance Policy #474",
+      "category": "Documents",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "documents",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0475",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Digital SLR Camera #475",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "electronics",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0476",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Denim Jeans #476",
+      "category": "Clothing",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "clothing",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0477",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Laser Tape Measure #477",
+      "category": "Tools",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "tools",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0478",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Vacuum Sealer #478",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "kitchen",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0479",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Smart Plug #479",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "household",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0480",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-048",
+      "name": "Badminton Racket #480",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Wardrobe C",
+      "tags": [
+        "sports",
+        "hallway",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "item-0481",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Luggage Lock #481",
+      "category": "Other",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "other",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0482",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Grid Notebook #482",
+      "category": "Books",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "books",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0483",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Warranty Booklet #483",
+      "category": "Documents",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "documents",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0484",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "External SSD #484",
+      "category": "Electronics",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "electronics",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0485",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Winter Coat #485",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "clothing",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0486",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Precision Screwdriver Set #486",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "tools",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0487",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Chef Knife Set #487",
+      "category": "Kitchen",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "kitchen",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0488",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Battery Organizer #488",
+      "category": "Household",
+      "quantity": 3,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "household",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0489",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "Hydration Flask #489",
+      "category": "Sports",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "sports",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0490",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-049",
+      "name": "First Aid Kit #490",
+      "category": "Medicine",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Cabinet D",
+      "tags": [
+        "medicine",
+        "hallway",
+        "cabinet"
+      ]
+    },
+    {
+      "id": "item-0491",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Algorithms Textbook #491",
+      "category": "Books",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "books",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0492",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Tax Return File #492",
+      "category": "Documents",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "documents",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0493",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Wireless Earbuds #493",
+      "category": "Electronics",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "electronics",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0494",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Formal Blazer #494",
+      "category": "Clothing",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "clothing",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0495",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Cordless Drill #495",
+      "category": "Tools",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "tools",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0496",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Cast Iron Skillet #496",
+      "category": "Kitchen",
+      "quantity": 1,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "kitchen",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0497",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Microfiber Pack #497",
+      "category": "Household",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "household",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0498",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Resistance Bands #498",
+      "category": "Sports",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "sports",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0499",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Antiseptic Pack #499",
+      "category": "Medicine",
+      "quantity": 4,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "medicine",
+        "hallway",
+        "box"
+      ]
+    },
+    {
+      "id": "item-0500",
+      "home_id": "home-exp-500",
+      "current_storage_id": "st-050",
+      "name": "Travel Adapter #500",
+      "category": "Other",
+      "quantity": 2,
+      "description": "Stored in Hallway & Attic Store, Box E",
+      "tags": [
+        "other",
+        "hallway",
+        "box"
+      ]
+    }
+  ]
+}

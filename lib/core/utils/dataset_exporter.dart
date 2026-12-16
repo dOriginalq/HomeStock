@@ -1,9 +1,6 @@
 import 'dart:convert';
 
-import '../../features/inventory/domain/entities/item.dart';
 import '../../features/movement/domain/entities/movement_record.dart';
-import '../../features/rooms/domain/entities/room.dart';
-import '../../features/storage/domain/entities/storage_unit.dart';
 import '../../shared/data/mock_database.dart';
 
 /// Utility to export residential spatial inventory and audit histories

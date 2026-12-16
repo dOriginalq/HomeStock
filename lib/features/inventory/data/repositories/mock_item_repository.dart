@@ -80,6 +80,7 @@ class MockItemRepository implements ItemRepository {
       _db.storageUnits[sIdx] = _db.storageUnits[sIdx].copyWith(
         itemCount: _db.storageUnits[sIdx].itemCount + quantity,
       );
+      _db.recalculateRoomCounts();
       _db.notifyStorageChanged();
     }
 
@@ -93,7 +94,20 @@ class MockItemRepository implements ItemRepository {
     if (index == -1) {
       return Result.failure(ItemNotFoundFailure(itemId: item.id));
     }
+    final oldQty = _db.items[index].quantity;
     _db.items[index] = item;
+    if (oldQty != item.quantity) {
+      final sIdx =
+          _db.storageUnits.indexWhere((s) => s.id == item.currentStorageId);
+      if (sIdx != -1) {
+        final delta = item.quantity - oldQty;
+        _db.storageUnits[sIdx] = _db.storageUnits[sIdx].copyWith(
+          itemCount: (_db.storageUnits[sIdx].itemCount + delta).clamp(0, 99999),
+        );
+        _db.recalculateRoomCounts();
+        _db.notifyStorageChanged();
+      }
+    }
     _db.notifyItemsChanged();
     return Result.success(item);
   }
@@ -116,6 +130,7 @@ class MockItemRepository implements ItemRepository {
       _db.storageUnits[sIdx] = _db.storageUnits[sIdx].copyWith(
         itemCount: (current - item.quantity).clamp(0, 99999),
       );
+      _db.recalculateRoomCounts();
       _db.notifyStorageChanged();
     }
 

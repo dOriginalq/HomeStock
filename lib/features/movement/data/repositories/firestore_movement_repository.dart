@@ -3,9 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
-import '../../inventory/domain/entities/item.dart';
-import '../entities/movement_record.dart';
-import '../domain/repositories/movement_repository.dart';
+import '../../../inventory/domain/entities/item.dart';
+import '../../domain/entities/movement_record.dart';
+import '../../domain/repositories/movement_repository.dart';
 
 /// Cloud Firestore implementation of [MovementRepository].
 ///

@@ -1,8 +1,8 @@
 [
   {
     "name": "PointInPolygon_10k_Batch",
-    "duration_ms": 8,
-    "timestamp": "2026-08-22T20:42:21.310142",
+    "duration_ms": 17,
+    "timestamp": "2026-12-15T16:07:55.201101",
     "success": true,
     "metadata": {
       "iterations": 10000,
@@ -11,8 +11,8 @@
   },
   {
     "name": "QrEncodeDecode_5k_Batch",
-    "duration_ms": 35,
-    "timestamp": "2026-08-22T20:42:21.347371",
+    "duration_ms": 55,
+    "timestamp": "2026-12-15T16:07:55.258647",
     "success": true,
     "metadata": {
       "iterations": 5000
@@ -20,21 +20,33 @@
   },
   {
     "name": "HierarchicalItemSearch_1k_Batch",
-    "duration_ms": 12,
-    "timestamp": "2026-08-22T20:42:21.359493",
+    "duration_ms": 26,
+    "timestamp": "2026-12-15T16:07:55.285753",
     "success": true,
     "metadata": {
       "iterations": 1000,
-      "item_count": 12
+      "item_count": 19
     }
   },
   {
     "name": "AtomicMovementTransactions_500_Batch",
-    "duration_ms": 6,
-    "timestamp": "2026-08-22T20:42:21.365905",
+    "duration_ms": 15,
+    "timestamp": "2026-12-15T16:07:55.300882",
     "success": true,
     "metadata": {
       "iterations": 500
+    }
+  },
+  {
+    "name": "HierarchicalItemSearch_500Items_1k_Batch",
+    "duration_ms": 92,
+    "timestamp": "2026-12-15T16:07:55.430049",
+    "success": true,
+    "metadata": {
+      "iterations": 1000,
+      "item_count": 500,
+      "rooms": 10,
+      "storage_units": 50
     }
   }
 ]

@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/config/repository_providers.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/route_names.dart';
-import '../../../rooms/domain/entities/room.dart';
 import '../../../home/presentation/controllers/home_controller.dart';
 
 class AddStorageScreen extends ConsumerStatefulWidget {
@@ -61,10 +61,11 @@ class _AddStorageScreenState extends ConsumerState<AddStorageScreen> {
 
     setState(() => _isSaving = true);
     final storageRepo = ref.read(storageRepositoryProvider);
+    final homeId = ref.read(activeHomeIdProvider);
     final capacity = int.tryParse(_capacityController.text.trim());
 
     final result = await storageRepo.createStorageUnit(
-      homeId: 'home-001',
+      homeId: homeId,
       roomId: _selectedRoomId,
       name: name,
       type: _selectedType,

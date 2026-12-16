@@ -102,6 +102,7 @@ class MockMovementRepository implements MovementRepository {
       itemCount: toCount + currentItem.quantity,
     );
 
+    _db.recalculateRoomCounts();
     _db.notifyItemsChanged();
     _db.notifyStorageChanged();
     _db.notifyMovementChanged();

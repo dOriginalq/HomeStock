@@ -32,6 +32,7 @@ final class HomeState extends Equatable {
     bool? isLoading,
     List<Room>? rooms,
     Room? selectedRoom,
+    bool clearSelectedRoom = false,
     List<StorageUnit>? storageUnits,
     String? errorMessage,
     StorageUnit? selectedStorageMarker,
@@ -40,7 +41,8 @@ final class HomeState extends Equatable {
       HomeState(
         isLoading: isLoading ?? this.isLoading,
         rooms: rooms ?? this.rooms,
-        selectedRoom: selectedRoom ?? this.selectedRoom,
+        selectedRoom:
+            clearSelectedRoom ? null : (selectedRoom ?? this.selectedRoom),
         storageUnits: storageUnits ?? this.storageUnits,
         errorMessage: errorMessage,
         selectedStorageMarker: clearSelectedMarker
