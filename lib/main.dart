@@ -35,12 +35,15 @@ Future<void> main() async {
     ),
   );
 
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } catch (e) {
-    debugPrint('Firebase initialized in mock/offline mode: $e');
+  const useFirebase = bool.fromEnvironment('USE_FIREBASE', defaultValue: false);
+  if (useFirebase) {
+    try {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    } catch (e) {
+      debugPrint('Firebase initialized in mock/offline mode: $e');
+    }
   }
 
   runApp(

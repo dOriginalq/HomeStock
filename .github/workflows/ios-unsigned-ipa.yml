@@ -13,7 +13,7 @@ on:
 
 jobs:
   build-ios-unsigned:
-    name: Build Unsigned iOS IPA
+    name: Build & Test Unsigned iOS IPA
     runs-on: macos-latest
 
     steps:
@@ -26,13 +26,17 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Verify Flutter & Xcode versions
+      - name: Disable Swift Package Manager for CocoaPods permission macros
         run: |
+          flutter config --no-enable-swift-package-manager
           flutter --version
           xcodebuild -version
 
       - name: Fetch Dart & Flutter dependencies
         run: flutter pub get
+
+      - name: Run Flutter unit, widget & integration tests
+        run: flutter test
 
       - name: Generate iOS platform files if missing
         run: |
@@ -41,16 +45,16 @@ jobs:
             flutter create --platforms=ios --org com.homestock --project-name homestock .
           fi
 
-      - name: Configure iOS deployment target & Info.plist permissions
+      - name: Configure iOS 15.0 target, CocoaPods permission macros & Info.plist
         run: |
-          # Ensure Flutter generates Podfile and iOS config files (ignore initial pod install error before iOS 14.0 target is set)
+          # Ensure Flutter generates Podfile and iOS config files
           flutter build ios --config-only --no-codesign || true
 
-          # Set minimum iOS deployment target to 14.0 (required by Firebase & mobile_scanner)
-          # and enable permission_handler macros for Camera, Location, and Photos.
+          # Set minimum iOS deployment target to 15.0 (matches Flutter 3.50+ & Firebase)
+          # and enable permission_handler CocoaPods preprocessor macros.
           if [ -f "ios/Podfile" ]; then
-            sed -i '' "s/^# *platform :ios.*/platform :ios, '14.0'/" ios/Podfile
-            sed -i '' "s/^platform :ios.*/platform :ios, '14.0'/" ios/Podfile
+            sed -i '' "s/^# *platform :ios.*/platform :ios, '15.0'/" ios/Podfile
+            sed -i '' "s/^platform :ios.*/platform :ios, '15.0'/" ios/Podfile
 
             if ! grep -q "PERMISSION_CAMERA=1" ios/Podfile; then
               python3 - <<'PY'
@@ -58,11 +62,13 @@ jobs:
               content = f.read()
           snippet = """
             target.build_configurations.each do |config|
+              config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
               config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
                 '$(inherited)',
                 'PERMISSION_CAMERA=1',
                 'PERMISSION_LOCATION_WHENINUSE=1',
                 'PERMISSION_PHOTOS=1',
+                'PERMISSION_MICROPHONE=1',
               ]
             end
           """
@@ -76,35 +82,99 @@ jobs:
           fi
 
           if [ -f "ios/Runner.xcodeproj/project.pbxproj" ]; then
-            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 14.0;/g' ios/Runner.xcodeproj/project.pbxproj
+            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/Runner.xcodeproj/project.pbxproj
           fi
 
-          # Add required privacy usage descriptions for camera, location, and photo library
+          # Set all required iOS privacy usage descriptions cleanly via plutil
           PLIST="ios/Runner/Info.plist"
-          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$PLIST" 2>/dev/null || \
-            /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'HomeStock uses the camera to scan storage unit QR codes and capture item photos.'" "$PLIST"
+          plutil -replace NSCameraUsageDescription -string "HomeStock uses the camera to scan storage unit QR codes and capture item photos." "$PLIST"
+          plutil -replace NSLocationWhenInUseUsageDescription -string "HomeStock uses your location on demand to capture room boundaries and storage positions." "$PLIST"
+          plutil -replace NSLocationAlwaysAndWhenInUseUsageDescription -string "HomeStock uses your location on demand to capture room boundaries and storage positions." "$PLIST"
+          plutil -replace NSPhotoLibraryUsageDescription -string "HomeStock accesses your photo library to attach images to inventory items." "$PLIST"
+          plutil -replace NSPhotoLibraryAddUsageDescription -string "HomeStock saves captured item photos and QR label exports to your library." "$PLIST"
+          plutil -replace NSMicrophoneUsageDescription -string "HomeStock may access the microphone when using camera capture features." "$PLIST"
+          plutil -replace LSSupportsOpeningDocumentsInPlace -bool true "$PLIST"
+          plutil -replace UIFileSharingEnabled -bool true "$PLIST"
 
-          /usr/libexec/PlistBuddy -c "Print :NSLocationWhenInUseUsageDescription" "$PLIST" 2>/dev/null || \
-            /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'HomeStock uses your location on demand to capture room boundaries and storage positions.'" "$PLIST"
-
-          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryUsageDescription" "$PLIST" 2>/dev/null || \
-            /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'HomeStock accesses your photo library to attach images to inventory items.'" "$PLIST"
-
-          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryAddUsageDescription" "$PLIST" 2>/dev/null || \
-            /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 'HomeStock saves captured item photos and QR label exports to your library.'" "$PLIST"
+          echo "=== Verified Info.plist ==="
+          plutil -p "$PLIST"
 
       - name: Install CocoaPods dependencies
         working-directory: ios
         run: pod install --repo-update
 
+      - name: Build & launch-test on iOS Simulator (verify zero startup crash)
+        run: |
+          flutter build ios --simulator --debug
+
+          # Find an available iPhone simulator UDID
+          SIM_UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for runtime, devices in sorted(data.items(), reverse=True):
+              if 'iOS' not in runtime:
+                  continue
+              for d in devices:
+                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                      print(d['udid'])
+                      sys.exit(0)
+          sys.exit(1)
+          ")
+          echo "Booting iOS Simulator: $SIM_UDID"
+          xcrun simctl boot "$SIM_UDID" || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
+
+          # Grant camera/location/photos privacy permissions in simulator so we test cleanly
+          xcrun simctl privacy "$SIM_UDID" grant photos com.homestock.homestock || true
+          xcrun simctl privacy "$SIM_UDID" grant location com.homestock.homestock || true
+
+          # Install and launch the built app
+          xcrun simctl install "$SIM_UDID" build/ios/iphonesimulator/Runner.app
+          LAUNCH_OUT=$(xcrun simctl launch "$SIM_UDID" com.homestock.homestock)
+          echo "Launch output: $LAUNCH_OUT"
+          APP_PID=$(echo "$LAUNCH_OUT" | awk -F': ' '{print $2}' | tr -d '[:space:]')
+          echo "App PID: $APP_PID"
+
+          # Wait 8 seconds and verify the app process is still alive (did not crash on startup)
+          sleep 8
+          if ps -p "$APP_PID" > /dev/null 2>&1; then
+            echo "✅ HomeStock launched and stayed running cleanly on iOS Simulator (PID $APP_PID)!"
+          else
+            echo "❌ HomeStock crashed after launch! Checking crash reports..."
+            ls -la ~/Library/Logs/DiagnosticReports/ || true
+            for f in ~/Library/Logs/DiagnosticReports/*Runner*; do
+              [ -f "$f" ] && echo "=== $f ===" && head -n 120 "$f"
+            done
+            exit 1
+          fi
+
+          xcrun simctl terminate "$SIM_UDID" com.homestock.homestock || true
+          xcrun simctl shutdown "$SIM_UDID" || true
+
       - name: Build unsigned iOS app (Release)
         run: flutter build ios --release --no-codesign
 
-      - name: Package unsigned .ipa
+      - name: Package & verify unsigned .ipa
         run: |
           rm -rf build/ios/ipa_unsigned
           mkdir -p build/ios/ipa_unsigned/Payload
           cp -R build/ios/iphoneos/Runner.app build/ios/ipa_unsigned/Payload/
+
+          # Verify Info.plist & critical binaries inside the packaged Runner.app
+          APP_PLIST="build/ios/ipa_unsigned/Payload/Runner.app/Info.plist"
+          for key in NSCameraUsageDescription NSLocationWhenInUseUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription NSPhotoLibraryUsageDescription NSPhotoLibraryAddUsageDescription NSMicrophoneUsageDescription; do
+            val=$(plutil -extract "$key" raw "$APP_PLIST")
+            if [ -z "$val" ]; then
+              echo "❌ Missing Info.plist key: $key"
+              exit 1
+            fi
+            echo "✅ $key = $val"
+          done
+
+          test -f "build/ios/ipa_unsigned/Payload/Runner.app/Runner"
+          test -d "build/ios/ipa_unsigned/Payload/Runner.app/Frameworks/Flutter.framework"
+          test -d "build/ios/ipa_unsigned/Payload/Runner.app/Frameworks/App.framework"
+
           cd build/ios/ipa_unsigned
           zip -r -9 HomeStock-unsigned.ipa Payload
           ls -lh HomeStock-unsigned.ipa

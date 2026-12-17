@@ -51,7 +51,6 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
   Future<void> _ensureScannerPermissions() async {
     final permissions = ref.read(permissionServiceProvider);
     final cameraStatus = await permissions.request(AppPermission.camera);
-    await permissions.request(AppPermission.location);
     if (!mounted) return;
     if (cameraStatus == AppPermissionStatus.permanentlyDenied) {
       setState(() {

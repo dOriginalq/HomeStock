@@ -113,31 +113,13 @@ class NativePermissionService implements PermissionService {
       };
     }
 
-    try {
-      final results = await <ph.Permission>[
-        ph.Permission.camera,
-        ph.Permission.locationWhenInUse,
-        ph.Permission.photos,
-      ].request();
-
-      return {
-        AppPermission.camera: _mapStatus(
-          results[ph.Permission.camera] ?? ph.PermissionStatus.denied,
-        ),
-        AppPermission.location: _mapStatus(
-          results[ph.Permission.locationWhenInUse] ?? ph.PermissionStatus.denied,
-        ),
-        AppPermission.photos: _mapStatus(
-          results[ph.Permission.photos] ?? ph.PermissionStatus.denied,
-        ),
-      };
-    } catch (_) {
-      return const {
-        AppPermission.camera: AppPermissionStatus.unavailable,
-        AppPermission.location: AppPermissionStatus.unavailable,
-        AppPermission.photos: AppPermissionStatus.unavailable,
-      };
+    // Request sequentially (not concurrently) so iOS TCC presents one dialog
+    // at a time without race conditions or launch-time termination.
+    final results = <AppPermission, AppPermissionStatus>{};
+    for (final permission in AppPermission.values) {
+      results[permission] = await request(permission);
     }
+    return results;
   }
 
   @override
