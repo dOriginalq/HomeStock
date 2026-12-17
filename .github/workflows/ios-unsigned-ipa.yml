@@ -1,0 +1,118 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+      - ios
+  pull_request:
+    branches:
+      - main
+      - ios
+  workflow_dispatch:
+
+jobs:
+  build-ios-unsigned:
+    name: Build Unsigned iOS IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify Flutter & Xcode versions
+        run: |
+          flutter --version
+          xcodebuild -version
+
+      - name: Fetch Dart & Flutter dependencies
+        run: flutter pub get
+
+      - name: Generate iOS platform files if missing
+        run: |
+          if [ ! -d "ios" ]; then
+            echo "ios/ directory not found. Scaffolding iOS platform..."
+            flutter create --platforms=ios --org com.homestock --project-name homestock .
+          fi
+
+      - name: Configure iOS deployment target & Info.plist permissions
+        run: |
+          # Ensure Flutter generates Podfile and iOS config files (ignore initial pod install error before iOS 14.0 target is set)
+          flutter build ios --config-only --no-codesign || true
+
+          # Set minimum iOS deployment target to 14.0 (required by Firebase & mobile_scanner)
+          # and enable permission_handler macros for Camera, Location, and Photos.
+          if [ -f "ios/Podfile" ]; then
+            sed -i '' "s/^# *platform :ios.*/platform :ios, '14.0'/" ios/Podfile
+            sed -i '' "s/^platform :ios.*/platform :ios, '14.0'/" ios/Podfile
+
+            if ! grep -q "PERMISSION_CAMERA=1" ios/Podfile; then
+              python3 - <<'PY'
+          with open("ios/Podfile", "r") as f:
+              content = f.read()
+          snippet = """
+            target.build_configurations.each do |config|
+              config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+                '$(inherited)',
+                'PERMISSION_CAMERA=1',
+                'PERMISSION_LOCATION_WHENINUSE=1',
+                'PERMISSION_PHOTOS=1',
+              ]
+            end
+          """
+          marker = "flutter_additional_ios_build_settings(target)"
+          if marker in content:
+              content = content.replace(marker, marker + "\n" + snippet, 1)
+          with open("ios/Podfile", "w") as f:
+              f.write(content)
+          PY
+            fi
+          fi
+
+          if [ -f "ios/Runner.xcodeproj/project.pbxproj" ]; then
+            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 14.0;/g' ios/Runner.xcodeproj/project.pbxproj
+          fi
+
+          # Add required privacy usage descriptions for camera, location, and photo library
+          PLIST="ios/Runner/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'HomeStock uses the camera to scan storage unit QR codes and capture item photos.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Print :NSLocationWhenInUseUsageDescription" "$PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'HomeStock uses your location on demand to capture room boundaries and storage positions.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryUsageDescription" "$PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'HomeStock accesses your photo library to attach images to inventory items.'" "$PLIST"
+
+          /usr/libexec/PlistBuddy -c "Print :NSPhotoLibraryAddUsageDescription" "$PLIST" 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 'HomeStock saves captured item photos and QR label exports to your library.'" "$PLIST"
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios
+        run: pod install --repo-update
+
+      - name: Build unsigned iOS app (Release)
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned .ipa
+        run: |
+          rm -rf build/ios/ipa_unsigned
+          mkdir -p build/ios/ipa_unsigned/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa_unsigned/Payload/
+          cd build/ios/ipa_unsigned
+          zip -r -9 HomeStock-unsigned.ipa Payload
+          ls -lh HomeStock-unsigned.ipa
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HomeStock-unsigned-ipa
+          path: build/ios/ipa_unsigned/HomeStock-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error

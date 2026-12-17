@@ -10,6 +10,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/constants/route_names.dart';
 import '../../../../core/services/location_service.dart';
+import '../../../../core/services/permission_service.dart';
 import '../../../../core/services/spatial_service.dart';
 import '../../../rooms/domain/entities/boundary_point.dart';
 import '../../../rooms/domain/entities/room.dart';
@@ -38,6 +39,36 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
   bool _torchEnabled = false;
   bool _useSimulatedViewfinder = false;
   String _statusText = 'Align storage QR code within frame';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _ensureScannerPermissions();
+    });
+  }
+
+  Future<void> _ensureScannerPermissions() async {
+    final permissions = ref.read(permissionServiceProvider);
+    final cameraStatus = await permissions.request(AppPermission.camera);
+    await permissions.request(AppPermission.location);
+    if (!mounted) return;
+    if (cameraStatus == AppPermissionStatus.permanentlyDenied) {
+      setState(() {
+        _statusText = 'Camera permission denied. Open Settings to enable it.';
+      });
+    }
+  }
+
+  Future<void> _handleCameraPermissionAction() async {
+    final permissions = ref.read(permissionServiceProvider);
+    final status = await permissions.request(AppPermission.camera);
+    if (status == AppPermissionStatus.granted) {
+      await _scannerController.start();
+    } else if (status == AppPermissionStatus.permanentlyDenied) {
+      await permissions.openSettings();
+    }
+  }
 
   @override
   void dispose() {
@@ -442,14 +473,41 @@ class _QrScannerScreenState extends ConsumerState<QrScannerScreen> {
                                     ),
                                   ),
                                   const SizedBox(height: 12),
-                                  OutlinedButton.icon(
-                                    style: OutlinedButton.styleFrom(
-                                      foregroundColor: Colors.white,
-                                      side: const BorderSide(color: Colors.white54),
-                                    ),
-                                    onPressed: () => _scannerController.start(),
-                                    icon: const Icon(Icons.refresh_rounded, size: 18),
-                                    label: const Text('Retry Camera'),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    alignment: WrapAlignment.center,
+                                    children: [
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: Colors.white,
+                                          side: const BorderSide(
+                                            color: Colors.white54,
+                                          ),
+                                        ),
+                                        onPressed: _handleCameraPermissionAction,
+                                        icon: const Icon(
+                                          Icons.lock_open_rounded,
+                                          size: 18,
+                                        ),
+                                        label: const Text('Grant Permission'),
+                                      ),
+                                      OutlinedButton.icon(
+                                        style: OutlinedButton.styleFrom(
+                                          foregroundColor: Colors.white,
+                                          side: const BorderSide(
+                                            color: Colors.white54,
+                                          ),
+                                        ),
+                                        onPressed: () =>
+                                            _scannerController.start(),
+                                        icon: const Icon(
+                                          Icons.refresh_rounded,
+                                          size: 18,
+                                        ),
+                                        label: const Text('Retry Camera'),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),

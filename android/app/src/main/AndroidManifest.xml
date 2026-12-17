@@ -1,11 +1,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Camera permission for QR scanning -->
+    <!-- Camera permission for QR scanning & item photos -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Location permissions for GPS room boundaries & storage positioning -->
+    <!-- Location permissions for on-demand GPS room boundaries & storage positioning -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Media & legacy storage permissions for item photos and exported QR PDF labels -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
     <!-- Network permission for Firebase Cloud Firestore -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Hardware features declared optional so devices without one still install cleanly -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <application
         android:label="HomeStock"
@@ -48,6 +60,11 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Required on Android 11+ to open exported QR PDF labels via open_filex -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="application/pdf"/>
         </intent>
     </queries>
 </manifest>

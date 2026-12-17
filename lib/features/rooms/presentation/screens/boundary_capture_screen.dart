@@ -9,6 +9,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_typography.dart';
 import '../../../../core/services/location_service.dart';
+import '../../../../core/services/permission_service.dart';
 import '../../../../core/services/spatial_service.dart';
 import '../../domain/entities/boundary_point.dart';
 import '../../domain/entities/room_boundary.dart';
@@ -61,8 +62,31 @@ class _BoundaryCaptureScreenState extends ConsumerState<BoundaryCaptureScreen> {
   Future<void> _acquireGpsAnchor() async {
     setState(() {
       _isCapturing = true;
-      _statusMessage = 'Locking real GPS anchor for this room...';
+      _statusMessage = 'Requesting location permission & locking GPS anchor...';
     });
+
+    final permissions = ref.read(permissionServiceProvider);
+    final locStatus = await permissions.request(AppPermission.location);
+    if (!mounted) return;
+    if (locStatus == AppPermissionStatus.permanentlyDenied) {
+      setState(() {
+        _isCapturing = false;
+        _statusMessage =
+            'Location permission permanently denied. Enable it in Settings or tap the grid to use local coordinates.';
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Location permission is required to lock room GPS coordinates.',
+          ),
+          action: SnackBarAction(
+            label: 'Settings',
+            onPressed: () => permissions.openSettings(),
+          ),
+        ),
+      );
+      return;
+    }
 
     final result = await _locationService.getCurrentLocation(
       index: 0,
