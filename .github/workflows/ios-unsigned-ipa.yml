@@ -15,6 +15,11 @@ jobs:
   build-ios-unsigned:
     name: Build & Test Unsigned iOS IPA
     runs-on: macos-latest
+    env:
+      PERMISSION_CAMERA: "1"
+      PERMISSION_LOCATION_WHENINUSE: "1"
+      PERMISSION_PHOTOS: "1"
+      PERMISSION_MICROPHONE: "1"
 
     steps:
       - name: Checkout repository
@@ -26,9 +31,8 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Disable Swift Package Manager for CocoaPods permission macros
+      - name: Verify Flutter & Xcode versions
         run: |
-          flutter config --no-enable-swift-package-manager
           flutter --version
           xcodebuild -version
 
@@ -45,47 +49,10 @@ jobs:
             flutter create --platforms=ios --org com.homestock --project-name homestock .
           fi
 
-      - name: Configure iOS 15.0 target, CocoaPods permission macros & Info.plist
+      - name: Configure Info.plist permissions & iOS 15.0 target (before SPM evaluation)
         run: |
-          # Ensure Flutter generates Podfile and iOS config files
-          flutter build ios --config-only --no-codesign || true
-
-          # Set minimum iOS deployment target to 15.0 (matches Flutter 3.50+ & Firebase)
-          # and enable permission_handler CocoaPods preprocessor macros.
-          if [ -f "ios/Podfile" ]; then
-            sed -i '' "s/^# *platform :ios.*/platform :ios, '15.0'/" ios/Podfile
-            sed -i '' "s/^platform :ios.*/platform :ios, '15.0'/" ios/Podfile
-
-            if ! grep -q "PERMISSION_CAMERA=1" ios/Podfile; then
-              python3 - <<'PY'
-          with open("ios/Podfile", "r") as f:
-              content = f.read()
-          snippet = """
-            target.build_configurations.each do |config|
-              config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
-              config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
-                '$(inherited)',
-                'PERMISSION_CAMERA=1',
-                'PERMISSION_LOCATION_WHENINUSE=1',
-                'PERMISSION_PHOTOS=1',
-                'PERMISSION_MICROPHONE=1',
-              ]
-            end
-          """
-          marker = "flutter_additional_ios_build_settings(target)"
-          if marker in content:
-              content = content.replace(marker, marker + "\n" + snippet, 1)
-          with open("ios/Podfile", "w") as f:
-              f.write(content)
-          PY
-            fi
-          fi
-
-          if [ -f "ios/Runner.xcodeproj/project.pbxproj" ]; then
-            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/Runner.xcodeproj/project.pbxproj
-          fi
-
-          # Set all required iOS privacy usage descriptions cleanly via plutil
+          # 1. Set all required iOS privacy usage descriptions BEFORE Flutter/SPM
+          # evaluates permission_handler_apple's Package.swift so all macros enable.
           PLIST="ios/Runner/Info.plist"
           plutil -replace NSCameraUsageDescription -string "HomeStock uses the camera to scan storage unit QR codes and capture item photos." "$PLIST"
           plutil -replace NSLocationWhenInUseUsageDescription -string "HomeStock uses your location on demand to capture room boundaries and storage positions." "$PLIST"
@@ -95,6 +62,20 @@ jobs:
           plutil -replace NSMicrophoneUsageDescription -string "HomeStock may access the microphone when using camera capture features." "$PLIST"
           plutil -replace LSSupportsOpeningDocumentsInPlace -bool true "$PLIST"
           plutil -replace UIFileSharingEnabled -bool true "$PLIST"
+
+          # 2. Set Xcode deployment target to iOS 15.0 (matches Flutter 3.50+)
+          if [ -f "ios/Runner.xcodeproj/project.pbxproj" ]; then
+            sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/Runner.xcodeproj/project.pbxproj
+          fi
+
+          # 3. Generate Podfile & resolve SPM + CocoaPods config
+          flutter build ios --config-only --no-codesign || true
+
+          # 4. Ensure Podfile also targets iOS 15.0
+          if [ -f "ios/Podfile" ]; then
+            sed -i '' "s/^# *platform :ios.*/platform :ios, '15.0'/" ios/Podfile
+            sed -i '' "s/^platform :ios.*/platform :ios, '15.0'/" ios/Podfile
+          fi
 
           echo "=== Verified Info.plist ==="
           plutil -p "$PLIST"
@@ -123,10 +104,6 @@ jobs:
           echo "Booting iOS Simulator: $SIM_UDID"
           xcrun simctl boot "$SIM_UDID" || true
           xcrun simctl bootstatus "$SIM_UDID" -b
-
-          # Grant camera/location/photos privacy permissions in simulator so we test cleanly
-          xcrun simctl privacy "$SIM_UDID" grant photos com.homestock.homestock || true
-          xcrun simctl privacy "$SIM_UDID" grant location com.homestock.homestock || true
 
           # Install and launch the built app
           xcrun simctl install "$SIM_UDID" build/ios/iphonesimulator/Runner.app
