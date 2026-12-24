@@ -46,8 +46,13 @@ jobs:
           set -o pipefail
           flutter test --reporter expanded | tee flutter-tests.txt
 
-      - name: Build a debug APK
-        run: flutter build apk --debug
+      - name: Build release APKs
+        run: |
+          flutter build apk --release --split-per-abi
+          cd build/app/outputs/flutter-apk
+          mv app-arm64-v8a-release.apk HomeStock-arm64.apk
+          mv app-x86_64-release.apk HomeStock-x86_64.apk
+          ls -lh ./*.apk
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,10 +63,53 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HomeStock-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: HomeStock-android-apk
+          path: build/app/outputs/flutter-apk/HomeStock-arm64.apk
           retention-days: 30
           if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emulator-apk
+          path: build/app/outputs/flutter-apk/HomeStock-x86_64.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  launch:
+    name: Launch the release build on an emulator
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: emulator-apk
+
+      - name: Allow hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash .github/scripts/launch_test.sh HomeStock-x86_64.apk
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-evidence
+          path: |
+            launch.png
+            launch.log
+          retention-days: 30
 
   server:
     name: Test the model server with the real model
