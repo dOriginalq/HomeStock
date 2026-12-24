@@ -162,7 +162,12 @@ class FirestoreStorageRepository implements StorageRepository {
       final updated = storageUnit.copyWith(updatedAt: DateTime.now());
       await _storageCol(storageUnit.homeId)
           .doc(storageUnit.id)
-          .update(StorageUnitModel.fromEntity(updated).toFirestore());
+          .update({
+        ...StorageUnitModel.fromEntity(updated).toFirestore(),
+        // toFirestore() omits a null position, and update() keeps omitted
+        // fields, so a cleared position has to be deleted explicitly.
+        if (updated.position == null) 'position': FieldValue.delete(),
+      });
       return Result.success(updated);
     } on FirebaseException catch (e) {
       return Result.failure(FirebaseFailure(message: e.message ?? 'Firestore error', code: e.code));

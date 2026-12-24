@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../../../shared/data/mock_database.dart';
@@ -85,7 +87,7 @@ class MockStorageRepository implements StorageRepository {
     final now = DateTime.now();
     final qrId = _db.nextStorageQrId();
     final unit = StorageUnit(
-      id: 'storage-${now.millisecondsSinceEpoch}',
+      id: 'storage-${const Uuid().v4()}',
       homeId: homeId,
       roomId: roomId,
       qrId: qrId,

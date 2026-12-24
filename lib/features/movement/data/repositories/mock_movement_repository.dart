@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../../../shared/data/mock_database.dart';
@@ -66,7 +68,7 @@ class MockMovementRepository implements MovementRepository {
 
     // 3. Create movement record
     final record = MovementRecord(
-      id: 'mov-${now.millisecondsSinceEpoch}',
+      id: 'mov-${const Uuid().v4()}',
       itemId: itemId,
       homeId: homeId,
       fromStorageId: fromStorageId,

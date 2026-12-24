@@ -26,6 +26,9 @@ abstract final class RouteNames {
   static const String qrScanner = '/qr/scan';
   static const String qrView = '/qr/view';
 
+  // Assistant
+  static const String assistant = '/assistant';
+
   // Profile
   static const String profile = '/profile';
 }

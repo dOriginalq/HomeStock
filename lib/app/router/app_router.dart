@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/constants/route_names.dart';
+import '../../features/assistant/presentation/screens/assistant_screen.dart';
 import '../../features/authentication/presentation/screens/login_screen.dart';
 import '../../features/authentication/presentation/screens/register_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
@@ -111,6 +112,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: RouteNames.qrScanner,
           name: 'qr-scanner',
           builder: (context, state) => const QrScannerScreen(),
+        ),
+        GoRoute(
+          path: RouteNames.assistant,
+          name: 'assistant',
+          builder: (context, state) => const AssistantScreen(),
         ),
       ],
 

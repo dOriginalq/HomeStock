@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../../../shared/data/mock_database.dart';
@@ -60,7 +62,7 @@ class MockItemRepository implements ItemRepository {
   }) async {
     final now = DateTime.now();
     final item = Item(
-      id: 'item-${now.millisecondsSinceEpoch}',
+      id: 'item-${const Uuid().v4()}',
       homeId: homeId,
       currentStorageId: storageId,
       name: name,

@@ -65,6 +65,15 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Assistant',
+            icon: const Icon(
+              Icons.chat_bubble_outline_rounded,
+              color: AppColors.primary,
+              size: 22,
+            ),
+            onPressed: () => context.push(RouteNames.assistant),
+          ),
           // QR scan shortcut in header
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.lg),

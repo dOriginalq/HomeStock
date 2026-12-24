@@ -140,7 +140,122 @@ abstract final class QrPdfService {
       return 'HomeStock_QR_${storageUnit.qrId}.pdf';
     }
 
-    final fileName = 'HomeStock_QR_${storageUnit.qrId}.pdf';
+    return _saveAndOpen(bytes, 'HomeStock_QR_${storageUnit.qrId}.pdf');
+  }
+
+  /// Number of labels on one A4 page of [buildLabelSheetPdfBytes].
+  static const int labelsPerPage = 8;
+
+  /// Builds one PDF holding a label for every unit in [storageUnits], laid out
+  /// two across and four down on A4.
+  ///
+  /// [roomNames] maps a room ID to the name printed on the label.
+  static Future<List<int>> buildLabelSheetPdfBytes({
+    required List<StorageUnit> storageUnits,
+    Map<String, String> roomNames = const {},
+  }) async {
+    if (storageUnits.isEmpty) {
+      throw ArgumentError.value(storageUnits, 'storageUnits', 'must not be empty');
+    }
+    final doc = pw.Document(title: 'HomeStock QR Labels', author: 'HomeStock');
+
+    for (var start = 0; start < storageUnits.length; start += labelsPerPage) {
+      final page = storageUnits.skip(start).take(labelsPerPage).toList();
+      doc.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          margin: const pw.EdgeInsets.all(28),
+          build: (context) => pw.Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final unit in page)
+                _buildSheetLabel(unit, roomNames[unit.roomId] ?? 'Home'),
+            ],
+          ),
+        ),
+      );
+    }
+    return doc.save();
+  }
+
+  static pw.Widget _buildSheetLabel(StorageUnit unit, String roomName) =>
+      pw.Container(
+        width: 262,
+        height: 186,
+        padding: const pw.EdgeInsets.all(12),
+        decoration: pw.BoxDecoration(
+          border: pw.Border.all(color: PdfColors.black, width: 1.5),
+          borderRadius: pw.BorderRadius.circular(8),
+        ),
+        child: pw.Row(
+          children: [
+            pw.BarcodeWidget(
+              barcode: pw.Barcode.qrCode(
+                errorCorrectLevel: pw.BarcodeQRCorrectionLevel.high,
+              ),
+              data: QrIdentity(id: unit.qrId).toQrPayload(),
+              width: 120,
+              height: 120,
+            ),
+            pw.SizedBox(width: 12),
+            pw.Expanded(
+              child: pw.Column(
+                mainAxisAlignment: pw.MainAxisAlignment.center,
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Text(
+                    unit.name,
+                    maxLines: 3,
+                    style: pw.TextStyle(
+                      fontSize: 15,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                  pw.SizedBox(height: 6),
+                  pw.Text(
+                    '$roomName - ${unit.type}',
+                    maxLines: 2,
+                    style: const pw.TextStyle(fontSize: 10),
+                  ),
+                  pw.SizedBox(height: 10),
+                  pw.Text(
+                    unit.qrId,
+                    style: pw.TextStyle(
+                      fontSize: 11,
+                      fontWeight: pw.FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+
+  /// Saves one PDF with a label for every unit and opens it for printing.
+  ///
+  /// Returns the saved file path on success.
+  static Future<String> saveAndOpenLabelSheetPdf({
+    required List<StorageUnit> storageUnits,
+    Map<String, String> roomNames = const {},
+  }) async {
+    if (kIsWeb) {
+      throw UnsupportedError('PDF export is not available in the web demo.');
+    }
+    final bytes = await buildLabelSheetPdfBytes(
+      storageUnits: storageUnits,
+      roomNames: roomNames,
+    );
+    final stamp = DateTime.now().millisecondsSinceEpoch;
+    return _saveAndOpen(
+      bytes,
+      'HomeStock_QR_Labels_${storageUnits.length}_$stamp.pdf',
+    );
+  }
+
+  /// Writes [bytes] to device storage as [fileName] and opens the file.
+  static Future<String> _saveAndOpen(List<int> bytes, String fileName) async {
     File? savedFile;
 
     // 1. Try public Android Downloads folder first so the user can also find it
@@ -160,7 +275,10 @@ abstract final class QrPdfService {
 
     // 2. Fallback to app-specific external/documents directory (always writable).
     if (savedFile == null) {
-      final dir = (await getExternalStorageDirectory()) ??
+      // getExternalStorageDirectory() exists only on Android and throws elsewhere.
+      final dir = (Platform.isAndroid
+              ? await getExternalStorageDirectory()
+              : null) ??
           await getApplicationDocumentsDirectory();
       final candidate = File('${dir.path}/$fileName');
       await candidate.writeAsBytes(bytes, flush: true);

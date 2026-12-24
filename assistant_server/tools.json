@@ -1,0 +1,223 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_items",
+      "description": "Find where items are kept, or list what is inside a room or storage unit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Item to look for, e.g. passport"
+          },
+          "room": {
+            "type": "string",
+            "description": "Only look in this room"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Only look in this storage unit, e.g. Shelf 1"
+          },
+          "category": {
+            "type": "string",
+            "description": "Only this category, e.g. Electronics"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_storage_units",
+      "description": "List the rooms and the storage units in them.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room": {
+            "type": "string",
+            "description": "Only list units in this room"
+          }
+        },
+        "required": []
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_rooms",
+      "description": "Create one or more new rooms.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Room names, e.g. Kitchen"
+          }
+        },
+        "required": [
+          "names"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_storage_units",
+      "description": "Create one or more storage units (shelves, drawers, boxes, cabinets) in a room. Each gets its own QR code. Use count for several units.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room": {
+            "type": "string",
+            "description": "Room the units go in, e.g. Study"
+          },
+          "type": {
+            "type": "string",
+            "description": "Kind of unit",
+            "enum": [
+              "Shelf",
+              "Cupboard",
+              "Drawer",
+              "Cabinet",
+              "Wardrobe",
+              "Rack",
+              "Box",
+              "Toolbox",
+              "Other"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "description": "How many units to create, 1 to 20"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name, only if the user gave one"
+          }
+        },
+        "required": [
+          "type",
+          "count"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_items",
+      "description": "Add new items to a storage unit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "description": "Storage unit to put them in, e.g. Shelf 1"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Items, each with its quantity if given, e.g. 3 pens"
+          }
+        },
+        "required": [
+          "unit",
+          "items"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "move_items",
+      "description": "Move existing items to another storage unit.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Items to move, or all to move everything"
+          },
+          "to_unit": {
+            "type": "string",
+            "description": "Storage unit to move them to"
+          },
+          "from_unit": {
+            "type": "string",
+            "description": "Storage unit they are in now"
+          }
+        },
+        "required": [
+          "items",
+          "to_unit"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "move_storage_unit",
+      "description": "Move a whole storage unit, with everything in it, to another room.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "description": "Storage unit to move, e.g. Shelf 2"
+          },
+          "to_room": {
+            "type": "string",
+            "description": "Room to move it to"
+          }
+        },
+        "required": [
+          "unit",
+          "to_room"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "export_labels",
+      "description": "Make a printable PDF of QR code labels for storage units.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Storage units to label"
+          },
+          "room": {
+            "type": "string",
+            "description": "Label every unit in this room"
+          },
+          "only_new": {
+            "type": "boolean",
+            "description": "True to label only units created in this same request"
+          }
+        },
+        "required": []
+      }
+    }
+  }
+]

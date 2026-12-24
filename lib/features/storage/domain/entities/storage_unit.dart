@@ -66,6 +66,8 @@ final class StorageUnit extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  /// Set [clearPosition] to drop the saved GPS position, for example when the
+  /// unit is moved to another room and must be scanned again.
   StorageUnit copyWith({
     String? id,
     String? homeId,
@@ -81,6 +83,7 @@ final class StorageUnit extends Equatable {
     bool? isPositionRegistered,
     DateTime? createdAt,
     DateTime? updatedAt,
+    bool clearPosition = false,
   }) =>
       StorageUnit(
         id: id ?? this.id,
@@ -92,9 +95,10 @@ final class StorageUnit extends Equatable {
         description: description ?? this.description,
         capacityItems: capacityItems ?? this.capacityItems,
         expectedCategories: expectedCategories ?? this.expectedCategories,
-        position: position ?? this.position,
+        position: clearPosition ? null : position ?? this.position,
         itemCount: itemCount ?? this.itemCount,
-        isPositionRegistered: isPositionRegistered ?? this.isPositionRegistered,
+        isPositionRegistered: !clearPosition &&
+            (isPositionRegistered ?? this.isPositionRegistered),
         createdAt: createdAt ?? this.createdAt,
         updatedAt: updatedAt ?? this.updatedAt,
       );

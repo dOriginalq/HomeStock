@@ -1,0 +1,122 @@
+name: Assistant Tests & Android APK
+
+on:
+  push:
+    branches:
+      - assistant
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assistant-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The version that built the last passing iOS release.
+  FLUTTER_VERSION: "3.50.3"
+
+jobs:
+  app:
+    name: Analyze, test & build the app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Analyze (errors fail the build)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run all unit, widget & integration tests
+        run: |
+          set -o pipefail
+          flutter test --reporter expanded | tee flutter-tests.txt
+
+      - name: Build a debug APK
+        run: flutter build apk --debug
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flutter-test-log
+          path: flutter-tests.txt
+          retention-days: 90
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HomeStock-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 30
+          if-no-files-found: error
+
+  server:
+    name: Test the model server with the real model
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Server tests (no model)
+        working-directory: assistant_server
+        run: |
+          python build_notebook.py --check
+          python -m unittest test_server
+
+      - name: Install the model libraries
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers>=4.57" accelerate
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('assistant_server/server.py') }}
+
+      - name: Score the model on free-form requests
+        working-directory: assistant_server
+        run: |
+          set -o pipefail
+          python check_model.py model-check.json | tee model-check.txt
+          { echo '```'; cat model-check.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-check
+          path: assistant_server/model-check.*
+          retention-days: 90
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Connect the app's client to the running server
+        run: |
+          export ASSISTANT_TOKEN="$(openssl rand -hex 24)"
+          echo "::add-mask::$ASSISTANT_TOKEN"
+          (cd assistant_server && python server.py --model > /tmp/server.log 2>&1 &)
+          for _ in $(seq 60); do
+            curl -sf -H "Authorization: Bearer $ASSISTANT_TOKEN" http://127.0.0.1:8000/health && break
+            sleep 2
+          done
+          flutter pub get
+          ASSISTANT_URL=http://127.0.0.1:8000 flutter test test/live --reporter expanded || { grep -v "Access token" /tmp/server.log; exit 1; }

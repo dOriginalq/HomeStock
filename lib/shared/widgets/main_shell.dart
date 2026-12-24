@@ -159,6 +159,7 @@ class MainShell extends ConsumerWidget {
   void _showAddOptionsSheet(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.background,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -175,6 +176,25 @@ class MainShell extends ConsumerWidget {
                 style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 16),
+              ListTile(
+                leading: Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppColors.primaryLighter,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    color: AppColors.primary,
+                  ),
+                ),
+                title: const Text('Ask the Assistant'),
+                subtitle: const Text('Create several shelves and labels at once'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  context.push(RouteNames.assistant);
+                },
+              ),
               ListTile(
                 leading: Container(
                   padding: const EdgeInsets.all(10),

@@ -1,3 +1,5 @@
+import 'package:uuid/uuid.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../../../../core/result/result.dart';
 import '../../../../shared/data/mock_database.dart';
@@ -50,7 +52,7 @@ class MockRoomRepository implements RoomRepository {
   }) async {
     final now = DateTime.now();
     final room = Room(
-      id: 'room-${now.millisecondsSinceEpoch}',
+      id: 'room-${const Uuid().v4()}',
       homeId: homeId,
       name: name,
       description: description,
