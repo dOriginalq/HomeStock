@@ -115,6 +115,11 @@ class FirestoreMovementRepository implements MovementRepository {
         }
 
         final itemData = itemSnap.data()!;
+        // Another device may have moved the item since this move was started.
+        // Without this check the origin's count would be reduced twice.
+        if (itemData['current_storage_id'] != fromStorageId) {
+          throw Exception('Item $itemId is no longer in $fromStorageId.');
+        }
         final quantity = (itemData['quantity'] as num?)?.toInt() ?? 1;
 
         // 3. Update item location

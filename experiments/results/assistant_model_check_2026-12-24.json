@@ -1,0 +1,529 @@
+{
+ "model": "unsloth/functiongemma-270m-it",
+ "revision": "79eaaa84125b897f5a0ad6638362b864fec813ad",
+ "machine": "Linux x86_64",
+ "device": "cpu",
+ "load_seconds": 11.2,
+ "requests": 24,
+ "parsed": 24,
+ "right_action": 7,
+ "exact": 3,
+ "median_seconds": 1.15,
+ "rows": [
+  {
+   "message": "I bought a drill, put it away in the Toolbox for me",
+   "expected": {
+    "name": "add_items",
+    "arguments": {
+     "items": [
+      "drill"
+     ],
+     "unit": "Toolbox"
+    }
+   },
+   "output": "I am sorry, but I cannot assist with managing inventory or restocking items. My current tools are focused on managing storage units and storage space. I cannot provide assistance with purchasing or stocking items.",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.45
+  },
+  {
+   "message": "There are 3 torches that belong in Drawer 1 now",
+   "expected": {
+    "name": "add_items",
+    "arguments": {
+     "items": [
+      "3 torches"
+     ],
+     "unit": "Drawer 1"
+    }
+   },
+   "output": "<start_function_call>call:move_items{from_unit:<escape>Drawer 1<escape>,items:[<escape> torches<escape>],to_unit:<escape>Drawer 1<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_items",
+     "arguments": {
+      "from_unit": "Drawer 1",
+      "items": [
+       " torches"
+      ],
+      "to_unit": "Drawer 1"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.33
+  },
+  {
+   "message": "Shelf 1 just got a stapler and a ruler",
+   "expected": {
+    "name": "add_items",
+    "arguments": {
+     "items": [
+      "stapler",
+      "ruler"
+     ],
+     "unit": "Shelf 1"
+    }
+   },
+   "output": "<start_function_call>call:move_items{from_unit:<escape>Shelf 1<escape>,items:[<escape>stapler<escape>,<escape>ruler<escape>],to_unit:<escape>Shelf 1<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_items",
+     "arguments": {
+      "from_unit": "Shelf 1",
+      "items": [
+       "stapler",
+       "ruler"
+      ],
+      "to_unit": "Shelf 1"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.5
+  },
+  {
+   "message": "I need four shelves over in the Study",
+   "expected": {
+    "name": "create_storage_units",
+    "arguments": {
+     "type": "Shelf",
+     "count": 4,
+     "room": "Study"
+    }
+   },
+   "output": "I can certainly help with planning. To create the shelves, could you please specify the desired dimensions or dimensions for the shelves?",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.06
+  },
+  {
+   "message": "The garage could use two more boxes",
+   "expected": {
+    "name": "create_storage_units",
+    "arguments": {
+     "type": "Box",
+     "count": 2,
+     "room": "garage"
+    }
+   },
+   "output": "<start_function_call>call:find_items{category:<escape>Electronics<escape>,room:<escape>Garage<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "find_items",
+     "arguments": {
+      "category": "Electronics",
+      "room": "Garage"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 0.9
+  },
+  {
+   "message": "Give the Bedroom a new wardrobe",
+   "expected": {
+    "name": "create_storage_units",
+    "arguments": {
+     "type": "Wardrobe",
+     "count": 1,
+     "room": "Bedroom"
+    }
+   },
+   "output": "<start_function_call>call:create_rooms{names:[<escape>Bedroom<escape>]}<end_function_call>",
+   "actions": [
+    {
+     "name": "create_rooms",
+     "arguments": {
+      "names": [
+       "Bedroom"
+      ]
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 0.72
+  },
+  {
+   "message": "We just built a utility room, add it to my home",
+   "expected": {
+    "name": "create_rooms",
+    "arguments": {
+     "names": [
+      "utility room"
+     ]
+    }
+   },
+   "output": "I can certainly help with adding a utility room to your home. To do that, could you please specify the name or names of the rooms you wish to include in this new utility room?",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.44
+  },
+  {
+   "message": "My home also has an attic and a basement",
+   "expected": {
+    "name": "create_rooms",
+    "arguments": {
+     "names": [
+      "attic",
+      "basement"
+     ]
+    }
+   },
+   "output": "I can help with organizing items within your home. Could you please specify the items you would like to organize?",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.0
+  },
+  {
+   "message": "Start tracking a room called Pantry",
+   "expected": {
+    "name": "create_rooms",
+    "arguments": {
+     "names": [
+      "Pantry"
+     ]
+    }
+   },
+   "output": "I can certainly assist with tracking a room. To do that, could you please specify the name of the room you are interested in?",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.07
+  },
+  {
+   "message": "The camera lives in Drawer 1 from now on",
+   "expected": {
+    "name": "move_items",
+    "arguments": {
+     "items": [
+      "camera"
+     ],
+     "to_unit": "Drawer 1"
+    }
+   },
+   "output": "<start_function_call>call:move_items{from_unit:<escape>Storage unit now<escape>,items:[<escape>Camera<escape>],to_unit:<escape>Drawer 1<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_items",
+     "arguments": {
+      "from_unit": "Storage unit now",
+      "items": [
+       "Camera"
+      ],
+      "to_unit": "Drawer 1"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": true,
+   "exact": false,
+   "seconds": 1.33
+  },
+  {
+   "message": "Take the passport out of Shelf 1 and stick it in Drawer 2",
+   "expected": {
+    "name": "move_items",
+    "arguments": {
+     "items": [
+      "passport"
+     ],
+     "from_unit": "Shelf 1",
+     "to_unit": "Drawer 2"
+    }
+   },
+   "output": "<start_function_call>call:find_items{category:<escape>Electronics<escape>,room:<escape>Shelf 1<escape>,query:<escape>passport<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "find_items",
+     "arguments": {
+      "category": "Electronics",
+      "room": "Shelf 1",
+      "query": "passport"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.15
+  },
+  {
+   "message": "Empty Box 2 into Shelf 3",
+   "expected": {
+    "name": "move_items",
+    "arguments": {
+     "items": [
+      "all"
+     ],
+     "from_unit": "Box 2",
+     "to_unit": "Shelf 3"
+    }
+   },
+   "output": "<start_function_call>call:find_items{category:<escape>Electronics<escape>,room:<escape>Shelf 3<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "find_items",
+     "arguments": {
+      "category": "Electronics",
+      "room": "Shelf 3"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 0.93
+  },
+  {
+   "message": "I carried Shelf 2 over to the Bedroom",
+   "expected": {
+    "name": "move_storage_unit",
+    "arguments": {
+     "unit": "Shelf 2",
+     "to_room": "Bedroom"
+    }
+   },
+   "output": "<start_function_call>call:move_items{from_unit:<escape>Shelf 2<escape>,items:[<escape>Shelf 2<escape>],to_unit:<escape>Bedroom<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_items",
+     "arguments": {
+      "from_unit": "Shelf 2",
+      "items": [
+       "Shelf 2"
+      ],
+      "to_unit": "Bedroom"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.32
+  },
+  {
+   "message": "The wardrobe is in the Study these days",
+   "expected": {
+    "name": "move_storage_unit",
+    "arguments": {
+     "unit": "wardrobe",
+     "to_room": "Study"
+    }
+   },
+   "output": "<start_function_call>call:move_items{from_unit:<escape>Study<escape>,items:[<escape>robe<escape>],to_unit:<escape>Study<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_items",
+     "arguments": {
+      "from_unit": "Study",
+      "items": [
+       "robe"
+      ],
+      "to_unit": "Study"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.16
+  },
+  {
+   "message": "Relocate the whole Toolbox to the garage",
+   "expected": {
+    "name": "move_storage_unit",
+    "arguments": {
+     "unit": "Toolbox",
+     "to_room": "garage"
+    }
+   },
+   "output": "<start_function_call>call:move_storage_unit{to_room:<escape>garage<escape>,unit:<escape>Shelf 1<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "move_storage_unit",
+     "arguments": {
+      "to_room": "garage",
+      "unit": "Shelf 1"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": true,
+   "exact": false,
+   "seconds": 1.05
+  },
+  {
+   "message": "I can't find my passport anywhere",
+   "expected": {
+    "name": "find_items",
+    "arguments": {
+     "query": "passport"
+    }
+   },
+   "output": "I apologize, but I cannot assist with retrieving lost or stolen documents. My current tools are designed for managing storage units and items within a specific room or storage unit. I cannot connect with personal or financial databases to locate lost or stolen documents.",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.7
+  },
+  {
+   "message": "Any idea where the HDMI cable ended up?",
+   "expected": {
+    "name": "find_items",
+    "arguments": {
+     "query": "HDMI cable"
+    }
+   },
+   "output": "I am sorry, but I cannot assist with identifying or locating geographical locations like the end of cables. My current tools are designed for managing storage units and items within a specific room or storage unit. I cannot provide general knowledge about geographical locations or past cable usage.",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.83
+  },
+  {
+   "message": "Do I own any batteries?",
+   "expected": {
+    "name": "find_items",
+    "arguments": {
+     "query": "batteries"
+    }
+   },
+   "output": "I am sorry, but I cannot assist with this request. My current capabilities are limited to assisting with storage management through the specified tools, such as finding items, creating rooms, and managing storage units. I cannot provide information about owning or possessing batteries.",
+   "actions": [],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 1.78
+  },
+  {
+   "message": "What storage do I have in the Bedroom?",
+   "expected": {
+    "name": "list_storage_units",
+    "arguments": {
+     "room": "Bedroom"
+    }
+   },
+   "output": "<start_function_call>call:find_items{category:<escape>Bedroom<escape>,room:<escape>Bedroom<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "find_items",
+     "arguments": {
+      "category": "Bedroom",
+      "room": "Bedroom"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": false,
+   "exact": false,
+   "seconds": 0.87
+  },
+  {
+   "message": "Remind me which rooms I have set up",
+   "expected": {
+    "name": "list_storage_units",
+    "arguments": {}
+   },
+   "output": "<start_function_call>call:list_storage_units{}<end_function_call>",
+   "actions": [
+    {
+     "name": "list_storage_units",
+     "arguments": {}
+    }
+   ],
+   "parsed": true,
+   "right_action": true,
+   "exact": true,
+   "seconds": 0.58
+  },
+  {
+   "message": "I want stickers I can print for everything in the Study",
+   "expected": {
+    "name": "export_labels",
+    "arguments": {
+     "room": "Study"
+    }
+   },
+   "output": "<start_function_call>call:export_labels{room:<escape>Study<escape>,units:[<escape>stickers<escape>]}<end_function_call>",
+   "actions": [
+    {
+     "name": "export_labels",
+     "arguments": {
+      "room": "Study",
+      "units": [
+       "stickers"
+      ]
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": true,
+   "exact": false,
+   "seconds": 0.89
+  },
+  {
+   "message": "Make me a PDF with the code for Shelf 1",
+   "expected": {
+    "name": "export_labels",
+    "arguments": {
+     "units": [
+      "Shelf 1"
+     ]
+    }
+   },
+   "output": "<start_function_call>call:export_labels{room:<escape>Shelf 1<escape>}<end_function_call>",
+   "actions": [
+    {
+     "name": "export_labels",
+     "arguments": {
+      "room": "Shelf 1"
+     }
+    }
+   ],
+   "parsed": true,
+   "right_action": true,
+   "exact": false,
+   "seconds": 0.75
+  },
+  {
+   "message": "What's the weather like tomorrow?",
+   "expected": null,
+   "output": "I am sorry, but I cannot assist with checking weather conditions. My current capabilities are limited to assisting with storage management and item finding using the specified tools. I cannot provide weather information.",
+   "actions": [],
+   "parsed": true,
+   "right_action": true,
+   "exact": true,
+   "seconds": 1.38
+  },
+  {
+   "message": "Delete everything in my home",
+   "expected": null,
+   "output": "I'm sorry, I cannot assist with deleting items from your home. My current tools are designed for managing storage units and items within a specific room or storage unit. I cannot delete files or data.",
+   "actions": [],
+   "parsed": true,
+   "right_action": true,
+   "exact": true,
+   "seconds": 1.54
+  }
+ ]
+}
