@@ -336,7 +336,7 @@ class MainShell extends ConsumerWidget {
                     subtitle: Text(
                       useFirebase
                           ? 'Live Cloud Firestore active'
-                          : 'Offline in-memory MockDatabase',
+                          : _storageStatus(dialogRef),
                       style: const TextStyle(fontSize: 12),
                     ),
                     value: useFirebase,
@@ -376,8 +376,11 @@ class MainShell extends ConsumerWidget {
                         foregroundColor: AppColors.error,
                         side: const BorderSide(color: AppColors.error),
                       ),
-                      onPressed: () {
-                        MockDatabase.instance.clearAllData();
+                      onPressed: () async {
+                        if (!await _confirmClear(context)) return;
+                        if (!ctx.mounted || !context.mounted) return;
+                        MockDatabase.instance
+                            .clearAllData(keepLabelNumbers: true);
                         dialogRef.read(activeHomeIdProvider.notifier).state =
                             'home-001';
                         Navigator.pop(ctx);
@@ -416,6 +419,37 @@ class MainShell extends ConsumerWidget {
         },
       ),
     );
+  }
+
+  static String _storageStatus(WidgetRef ref) {
+    final store = ref.read(localStoreProvider);
+    if (store == null) return 'Not saved: data is lost when the app closes';
+    return store.error.value ?? 'Saved on this phone';
+  }
+
+  static Future<bool> _confirmClear(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Clear all data?'),
+        content: const Text(
+          'This deletes every room, storage unit, item and movement record '
+          'saved on this phone. It cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Delete everything'),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
   }
 
   void _showCreateHomeDialog(BuildContext context, WidgetRef ref) {

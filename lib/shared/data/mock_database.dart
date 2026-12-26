@@ -10,10 +10,11 @@ import '../../features/rooms/domain/entities/room_boundary.dart';
 import '../../features/storage/domain/entities/storage_position.dart';
 import '../../features/storage/domain/entities/storage_unit.dart';
 
-/// In-memory reactive database singleton used for rapid local development,
-/// testing, and offline prototype execution.
+/// In-memory reactive database singleton used by the app when Firestore is off,
+/// and by tests.
 ///
-/// Prepopulated with realistic residential data matching the HomeStock UI reference.
+/// Starts with sample data for tests. The app replaces it with the user's own
+/// records at launch, and `LocalStore` writes every change to the phone.
 class MockDatabase {
   MockDatabase._() {
     _initializeData();
@@ -37,20 +38,47 @@ class MockDatabase {
 
   int _storageIdCounter = 42;
 
+  /// Called after any change to the records.
+  void Function()? onChanged;
+
+  /// Number on the newest QR label. It only goes up, so a printed label can
+  /// never come to mean a different storage unit.
+  int get lastLabelNumber => _storageIdCounter;
+
+  bool get isEmpty =>
+      rooms.isEmpty &&
+      storageUnits.isEmpty &&
+      items.isEmpty &&
+      movementRecords.isEmpty;
+
   Stream<List<Room>> watchRooms(String homeId) => _roomsController.stream;
   Stream<List<StorageUnit>> watchStorageUnits() => _storageController.stream;
   Stream<List<Item>> watchItems() => _itemsController.stream;
   Stream<List<MovementRecord>> watchMovement() => _movementController.stream;
 
-  void notifyRoomsChanged() => _roomsController.add(List.unmodifiable(rooms));
-  void notifyStorageChanged() =>
-      _storageController.add(List.unmodifiable(storageUnits));
-  void notifyItemsChanged() => _itemsController.add(List.unmodifiable(items));
-  void notifyMovementChanged() =>
-      _movementController.add(List.unmodifiable(movementRecords));
+  void notifyRoomsChanged() {
+    _roomsController.add(List.unmodifiable(rooms));
+    onChanged?.call();
+  }
+
+  void notifyStorageChanged() {
+    _storageController.add(List.unmodifiable(storageUnits));
+    onChanged?.call();
+  }
+
+  void notifyItemsChanged() {
+    _itemsController.add(List.unmodifiable(items));
+    onChanged?.call();
+  }
+
+  void notifyMovementChanged() {
+    _movementController.add(List.unmodifiable(movementRecords));
+    onChanged?.call();
+  }
 
   String nextStorageQrId() {
     _storageIdCounter++;
+    onChanged?.call();
     return 'HS-ST-${_storageIdCounter.toString().padLeft(5, '0')}';
   }
 
@@ -66,13 +94,17 @@ class MockDatabase {
       updatedAt: now,
     );
     homes.add(home);
+    onChanged?.call();
     return home;
   }
 
   /// Clears all seeded/existing rooms, storage units, items, and movement
   /// history so the user starts with a completely clean slate for real-world
   /// GPS boundary capture and QR registration.
-  void clearAllData() {
+  ///
+  /// With [keepLabelNumbers], new storage units continue after the last label
+  /// number, so labels printed before the reset are not reused.
+  void clearAllData({bool keepLabelNumbers = false}) {
     final now = DateTime.now();
     homes
       ..clear()
@@ -89,9 +121,47 @@ class MockDatabase {
     storageUnits.clear();
     items.clear();
     movementRecords.clear();
-    _storageIdCounter = 0;
+    if (!keepLabelNumbers) _storageIdCounter = 0;
 
     notifyRoomsChanged();
+    notifyStorageChanged();
+    notifyItemsChanged();
+    notifyMovementChanged();
+  }
+
+  /// Replaces every record, for example with those saved on the phone.
+  void replaceAll({
+    required List<HomeEntity> homes,
+    required List<Room> rooms,
+    required List<StorageUnit> storageUnits,
+    required List<Item> items,
+    required List<MovementRecord> movementRecords,
+    required int lastLabelNumber,
+  }) {
+    this.homes
+      ..clear()
+      ..addAll(homes);
+    this.rooms
+      ..clear()
+      ..addAll(rooms);
+    this.storageUnits
+      ..clear()
+      ..addAll(storageUnits);
+    this.items
+      ..clear()
+      ..addAll(items);
+    this.movementRecords
+      ..clear()
+      ..addAll(movementRecords);
+
+    // Never fall behind a label that is already in use.
+    _storageIdCounter = lastLabelNumber;
+    for (final unit in storageUnits) {
+      final number = int.tryParse(unit.qrId.split('-').last) ?? 0;
+      if (number > _storageIdCounter) _storageIdCounter = number;
+    }
+
+    recalculateRoomCounts();
     notifyStorageChanged();
     notifyItemsChanged();
     notifyMovementChanged();

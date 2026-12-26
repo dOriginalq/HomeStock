@@ -18,11 +18,16 @@ import '../../features/search/domain/repositories/search_repository.dart';
 import '../../features/storage/data/repositories/firestore_storage_repository.dart';
 import '../../features/storage/data/repositories/mock_storage_repository.dart';
 import '../../features/storage/domain/repositories/storage_repository.dart';
+import '../../shared/data/local_store.dart';
 import '../../shared/data/mock_database.dart';
 
 /// Global configuration flag: Set to true when connected to live Firebase.
-/// Defaults to false (in-memory mock mode) for offline testing and demos.
+/// Defaults to false, which keeps the records on the phone.
 final useFirebaseBackendProvider = StateProvider<bool>((ref) => false);
+
+/// Saves the records on the phone. Null in tests and in the browser, where
+/// nothing is kept after the app closes.
+final localStoreProvider = Provider<LocalStore?>((ref) => null);
 
 /// Active household identifier supporting multi-home switching.
 final activeHomeIdProvider = StateProvider<String>((ref) => 'home-001');
