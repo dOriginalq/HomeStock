@@ -15,17 +15,17 @@ void main() {
     final result = await repo.getCurrentUser();
     expect(result.isSuccess, isTrue);
     final user = result.valueOrNull!;
-    expect(user.email, 'alex@homestock.io');
-    expect(user.displayName, 'Alex Rivers');
+    expect(user.email, 'demo@homestock.io');
+    expect(user.displayName, 'Demo User');
   });
 
   test('signInWithEmail succeeds for existing user', () async {
     final result = await repo.signInWithEmail(
-      email: 'alex@homestock.io',
+      email: 'demo@homestock.io',
       password: 'password123',
     );
     expect(result.isSuccess, isTrue);
-    expect(result.valueOrNull!.displayName, 'Alex Rivers');
+    expect(result.valueOrNull!.displayName, 'Demo User');
   });
 
   test('registerWithEmail creates and signs in new user', () async {

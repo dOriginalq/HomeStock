@@ -198,7 +198,7 @@ final class SpatialService {
       area += (lng2 - lng1) * (2.0 + math.sin(lat1) + math.sin(lat2));
     }
 
-    area = (area * earthRadiusM * earthRadiusM / 4.0).abs();
+    area = (area * earthRadiusM * earthRadiusM / 2.0).abs();
     return area;
   }
 

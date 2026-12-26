@@ -259,7 +259,7 @@ void main() {
   // -------------------------------------------------------------------------
   group('polygonAreaMetres & polygonPerimeterMetres', () {
     test('calculates area for a rectangular room', () {
-      // ~10m x 10m room = ~100 m²
+      // 10.0 m north-south by 9.7 m east-west = 96.8 m²
       final boundary = _makeBoundary([
         (37.77500, -122.41900),
         (37.77509, -122.41900),
@@ -267,8 +267,21 @@ void main() {
         (37.77500, -122.41889),
       ]);
       final area = service.polygonAreaMetres(boundary.points);
-      expect(area, greaterThan(40));
-      expect(area, lessThan(200));
+      expect(area, closeTo(96.8, 0.5));
+    });
+
+    test('a 4 m by 3 m room is 12 square metres', () {
+      final corners = [(0.0, 0.0), (4.0, 0.0), (4.0, 3.0), (0.0, 3.0)];
+      final boundary = _makeBoundary([
+        for (final (dx, dy) in corners)
+          service.offsetCoordinateByMetres(
+            anchorLat: 12.0,
+            anchorLng: 79.8,
+            dxMetres: dx,
+            dyMetres: dy,
+          ),
+      ]);
+      expect(service.polygonAreaMetres(boundary.points), closeTo(12.0, 0.1));
     });
 
     test('calculates perimeter for a rectangular room', () {

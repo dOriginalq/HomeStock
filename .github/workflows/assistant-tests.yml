@@ -46,6 +46,12 @@ jobs:
           set -o pipefail
           flutter test --reporter expanded | tee flutter-tests.txt
 
+      - name: Reuse one debug signing key, so updates install over older builds
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: android-debug-keystore-v1
+
       - name: Build release APKs
         run: |
           flutter build apk --release --split-per-abi

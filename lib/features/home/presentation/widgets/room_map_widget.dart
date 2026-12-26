@@ -386,8 +386,8 @@ class _RoomMapWidgetState extends ConsumerState<RoomMapWidget> {
                     ),
                     Text(
                       isOutsideBoundary
-                          ? 'Outside room • ${unit.itemCount} items'
-                          : '${unit.itemCount} items',
+                          ? 'Outside room • ${unit.itemCount} ${unit.itemCount == 1 ? 'item' : 'items'}'
+                          : '${unit.itemCount} ${unit.itemCount == 1 ? 'item' : 'items'}',
                       style: AppTypography.bodySmall.copyWith(
                         color: isOutsideBoundary
                             ? AppColors.warning

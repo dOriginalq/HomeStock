@@ -279,11 +279,11 @@ class MainShell extends ConsumerWidget {
                   const Text('Signed in as:', style: TextStyle(color: AppColors.textTertiary)),
                   const SizedBox(height: 4),
                   Text(
-                    authUser?.displayName ?? 'Alex Rivers',
+                    authUser?.displayName ?? 'Demo User',
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   Text(
-                    authUser?.email ?? 'alex@homestock.io',
+                    authUser?.email ?? 'demo@homestock.io',
                     style: const TextStyle(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: 16),

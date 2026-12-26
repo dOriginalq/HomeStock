@@ -121,8 +121,8 @@ class MockDatabase {
     // 1. Current Test User
     final currentUser = UserEntity(
       id: 'user-001',
-      email: 'alex@homestock.io',
-      displayName: 'Alex Rivers',
+      email: 'demo@homestock.io',
+      displayName: 'Demo User',
       createdAt: DateTime(2024, 1, 1),
     );
     users.add(currentUser);
