@@ -16,6 +16,7 @@ void main() {
   final db = MockDatabase.instance;
   late Directory folder;
   late File file;
+  final opened = <LocalStore>[];
 
   setUp(() async {
     folder = await Directory.systemTemp.createTemp('homestock_store_');
@@ -25,8 +26,20 @@ void main() {
   tearDown(() async {
     db.onChanged = null;
     db.clearAllData();
+    // A save may still be running, and it needs the folder.
+    for (final store in opened) {
+      await store.flush();
+    }
+    opened.clear();
     await folder.delete(recursive: true);
   });
+
+  Future<LocalStore> openEmpty() async {
+    final store = LocalStore(file);
+    opened.add(store);
+    await store.open();
+    return store;
+  }
 
   /// Closes the app and opens it again.
   Future<LocalStore> restart(LocalStore old) async {
@@ -34,15 +47,7 @@ void main() {
     db
       ..onChanged = null
       ..clearAllData();
-    final store = LocalStore(file);
-    await store.open();
-    return store;
-  }
-
-  Future<LocalStore> openEmpty() async {
-    final store = LocalStore(file);
-    await store.open();
-    return store;
+    return openEmpty();
   }
 
   /// A room with an outline, two shelves, a placed shelf and a moved item.
