@@ -28,10 +28,23 @@ android {
         versionName = flutter.versionName
     }
 
+    // GitHub Actions supplies the permanent key, so that updates install over
+    // older builds and keep the user's data. Other builds use the debug key.
+    val permanentKey = System.getenv("HOMESTOCK_KEYSTORE_FILE")
+    if (permanentKey != null) {
+        signingConfigs.create("permanent") {
+            storeFile = file(permanentKey)
+            storePassword = System.getenv("HOMESTOCK_KEYSTORE_PASSWORD")
+            keyAlias = "homestock"
+            keyPassword = System.getenv("HOMESTOCK_KEYSTORE_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(
+                if (permanentKey != null) "permanent" else "debug"
+            )
             // Keep ML Kit / CameraX / mobile_scanner reflection registrars intact.
             isMinifyEnabled = false
             isShrinkResources = false

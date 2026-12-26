@@ -46,11 +46,19 @@ jobs:
           set -o pipefail
           flutter test --reporter expanded | tee flutter-tests.txt
 
-      - name: Reuse one debug signing key, so updates install over older builds
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: android-debug-keystore-v1
+      - name: Unpack the permanent signing key
+        env:
+          HOMESTOCK_KEYSTORE: ${{ secrets.HOMESTOCK_KEYSTORE }}
+        run: |
+          if [ -z "$HOMESTOCK_KEYSTORE" ]; then
+            echo "::warning::No signing key, so this APK will not install over other builds."
+            exit 0
+          fi
+          password="${HOMESTOCK_KEYSTORE%%:*}"
+          echo "::add-mask::$password"
+          echo "${HOMESTOCK_KEYSTORE#*:}" | base64 -d > "$RUNNER_TEMP/homestock.p12"
+          echo "HOMESTOCK_KEYSTORE_FILE=$RUNNER_TEMP/homestock.p12" >> "$GITHUB_ENV"
+          echo "HOMESTOCK_KEYSTORE_PASSWORD=$password" >> "$GITHUB_ENV"
 
       - name: Build release APKs
         run: |
@@ -59,6 +67,7 @@ jobs:
           mv app-arm64-v8a-release.apk HomeStock-arm64.apk
           mv app-x86_64-release.apk HomeStock-x86_64.apk
           ls -lh ./*.apk
+          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)" verify --print-certs HomeStock-arm64.apk
 
       - uses: actions/upload-artifact@v4
         if: always()
